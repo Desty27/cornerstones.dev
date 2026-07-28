@@ -114,6 +114,28 @@
       white-space: nowrap;
       text-overflow: ellipsis;
     }
+
+    @media (max-width: 767px) {
+      .controls-wrapper {
+        padding: 14px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+      .demo-bar {
+        gap: 8px;
+      }
+      .demo-bar label {
+        min-width: 0;
+      }
+      .demo-bar select {
+        min-width: 0;
+        width: 100%;
+      }
+      .demo-frame-wrap iframe {
+        height: 58vh;
+        min-height: 420px;
+      }
+    }
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -250,6 +272,45 @@ document.head.appendChild(o)}initApollo();</script>
 </div>
 </div>
 <div id="mobile-portfolio-cards" class="flex gap-6 overflow-x-auto px-4 pb-6 hide-scrollbar snap-x snap-mandatory"></div>
+
+<div class="px-4 pt-4 pb-2">
+  <div class="section-head !mb-4">
+    <div>
+      <div class="label">Live Preview</div>
+      <h3 class="font-display text-2xl uppercase tracking-tight">Past Client Websites</h3>
+    </div>
+  </div>
+
+  <div class="controls-wrapper">
+    <div class="demo-bar">
+      <label for="industrySelectMobile">1. Industry</label>
+      <select id="industrySelectMobile"></select>
+    </div>
+    <div class="demo-bar">
+      <label for="clientSelectMobile">2. Website</label>
+      <select id="clientSelectMobile"></select>
+      <button id="openNewMobile" class="pill" style="white-space:nowrap; margin-left: auto;">Open in new tab ↗</button>
+    </div>
+  </div>
+
+  <div class="demo-frame-wrap">
+    <div class="browser-chrome">
+      <div class="browser-dots">
+        <span class="browser-dot" style="background:#ff5f56;"></span>
+        <span class="browser-dot" style="background:#ffbd2e;"></span>
+        <span class="browser-dot" style="background:#27c93f;"></span>
+      </div>
+      <div id="demoUrlBarMobile" class="browser-url">
+        https://cornerstones.dev/
+      </div>
+    </div>
+    <iframe id="previewFrameMobile" src="about:blank" title="Client site preview mobile" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+  </div>
+
+  <p style="color:var(--muted); font-size:12px; margin-top:10px;">
+    Note: Some external sites may block embedding due to their own security policies — if a site fails to load, click "Open in new tab".
+  </p>
+</div>
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
@@ -720,67 +781,89 @@ document.head.appendChild(o)}initApollo();</script>
         ]
       };
 
-      const industrySelect = document.getElementById('industrySelect');
-      const clientSelect = document.getElementById('clientSelect');
-      const previewFrame = document.getElementById('previewFrame');
-      const demoUrlBar = document.getElementById('demoUrlBar');
-      const openBtn = document.getElementById('openNew');
-
-      if(!industrySelect || !clientSelect || !previewFrame) return;
-
-      // Populate Industry Dropdown
       const industries = Object.keys(portfolioData);
-      industries.forEach(ind => {
-        const option = document.createElement('option');
-        option.value = ind;
-        option.textContent = ind;
-        industrySelect.appendChild(option);
-      });
+      const DEFAULT_INDUSTRY = 'Travel Agency';
+      const DEFAULT_CLIENT_NAME = 'Urban Yatra';
 
-      // Update Client Dropdown based on Industry
-      function updateClientList() {
-        const selectedIndustry = industrySelect.value;
-        const clients = portfolioData[selectedIndustry] || [];
-        
-        clientSelect.innerHTML = '';
-        clients.forEach(client => {
+      function initPortfolioPreview(config) {
+        const industry = document.getElementById(config.industryId);
+        const client = document.getElementById(config.clientId);
+        const frame = document.getElementById(config.frameId);
+        const urlBar = document.getElementById(config.urlBarId);
+        const openButton = document.getElementById(config.openBtnId);
+
+        if (!industry || !client || !frame || !urlBar) return;
+
+        industries.forEach(ind => {
           const option = document.createElement('option');
-          option.value = client.url;
-          option.textContent = client.name;
-          clientSelect.appendChild(option);
+          option.value = ind;
+          option.textContent = ind;
+          industry.appendChild(option);
         });
 
-        // Trigger change to load the first client of the new industry
-        updateFrame();
-      }
+        function updateClientOptions() {
+          const selectedIndustry = industry.value;
+          const clients = portfolioData[selectedIndustry] || [];
+          client.innerHTML = '';
 
-      // Update iframe and URL bar
-      function updateFrame() {
-        const url = clientSelect.value;
-        if (url) {
-          previewFrame.src = url;
-          demoUrlBar.textContent = url;
+          clients.forEach(entry => {
+            const option = document.createElement('option');
+            option.value = entry.url;
+            option.textContent = entry.name;
+            client.appendChild(option);
+          });
+
+          updateFrameUrl();
+        }
+
+        function updateFrameUrl() {
+          const url = client.value;
+          if (url) {
+            frame.src = url;
+            urlBar.textContent = url;
+          }
+        }
+
+        industry.addEventListener('change', updateClientOptions);
+        client.addEventListener('change', updateFrameUrl);
+
+        if (openButton) {
+          openButton.addEventListener('click', function() {
+            const url = client.value;
+            if (url) {
+              window.open(url, '_blank', 'noopener,noreferrer');
+            }
+          });
+        }
+
+        if (industries.length > 0) {
+          industry.value = industries.includes(DEFAULT_INDUSTRY) ? DEFAULT_INDUSTRY : industries[0];
+          updateClientOptions();
+
+          const defaultClients = portfolioData[industry.value] || [];
+          const defaultClient = defaultClients.find(entry => entry.name === DEFAULT_CLIENT_NAME);
+          if (defaultClient) {
+            client.value = defaultClient.url;
+            updateFrameUrl();
+          }
         }
       }
 
-      // Event Listeners
-      industrySelect.addEventListener('change', updateClientList);
-      clientSelect.addEventListener('change', updateFrame);
-      
-      if(openBtn) {
-        openBtn.addEventListener('click', function() {
-          const url = clientSelect.value;
-          if(url) {
-            window.open(url, '_blank', 'noopener,noreferrer');
-          }
-        });
-      }
+      initPortfolioPreview({
+        industryId: 'industrySelect',
+        clientId: 'clientSelect',
+        frameId: 'previewFrame',
+        urlBarId: 'demoUrlBar',
+        openBtnId: 'openNew'
+      });
 
-      // Initial Setup
-      if(industries.length > 0) {
-        industrySelect.value = industries[0];
-        updateClientList();
-      }
+      initPortfolioPreview({
+        industryId: 'industrySelectMobile',
+        clientId: 'clientSelectMobile',
+        frameId: 'previewFrameMobile',
+        urlBarId: 'demoUrlBarMobile',
+        openBtnId: 'openNewMobile'
+      });
     })();
   </script>
 </body>
