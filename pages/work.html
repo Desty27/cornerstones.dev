@@ -227,6 +227,16 @@
         body {
             background-color: #121414;
         }
+        @media (max-width: 767px) {
+            body {
+                background: radial-gradient(circle at 18% 18%, rgba(58, 84, 208, 0.12), transparent 36%),
+                            radial-gradient(circle at 72% 12%, rgba(180, 208, 58, 0.16), transparent 40%),
+                            linear-gradient(145deg, #05060c, #0a0c17 40%, #05060c) !important;
+            }
+            .block.md\:hidden section:not(.mobile-hero-section) {
+                background: transparent !important;
+            }
+        }
   </style>
   <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
 o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
@@ -270,9 +280,10 @@ document.head.appendChild(o)}initApollo();</script>
 </div>
 <main>
 <!-- Awe-Inspiring Hero -->
-<section class="min-h-[85vh] flex flex-col justify-center px-4 relative overflow-hidden bg-black border-b-[3px] border-white/10">
+<section class="mobile-hero-section min-h-[85vh] flex flex-col justify-center px-4 relative overflow-hidden bg-[#2d4b4f] border-b-[3px] border-white/10">
 <div class="absolute inset-0 bg-grid-pattern opacity-40 z-0"></div>
-<div class="absolute top-1/4 -right-20 w-64 h-64 bg-lime/10 rounded-full blur-[100px] glow-effect"></div>
+<!-- Abstract decorative element from Home Page -->
+<div class="absolute top-1/4 right-0 w-64 h-64 bg-[#d0ed54] mix-blend-overlay opacity-20 rotate-45 transform translate-x-1/2 z-0"></div>
 <div class="relative z-10 flex flex-col">
 <h1 class="font-display text-display-xl uppercase tracking-tighter mb-8">
                     WE<br>BUILD<br><span class="text-lime">DIGITAL</span><br>MACHINES.
@@ -498,7 +509,7 @@ document.head.appendChild(o)}initApollo();</script>
 <span class="material-symbols-outlined mb-1">home</span>
 <span class="font-label-bold text-[10px] uppercase">HOME</span>
 </a>
-<a class="flex flex-col items-center justify-center bg-primary text-on-primary p-2 w-1/4 border-x-2 border-on-surface active:scale-95 transition-transform" href="work.html">
+<a class="flex flex-col items-center justify-center bg-primary !text-black p-2 w-1/4 border-x-2 border-on-surface active:scale-95 transition-transform" href="work.html">
 <span class="material-symbols-outlined mb-1">grid_view</span>
 <span class="font-label-bold text-[10px] uppercase">WORKS</span>
 </a>
