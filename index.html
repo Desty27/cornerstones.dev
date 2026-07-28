@@ -194,12 +194,12 @@
   <!-- ========================================================================= -->
   <div class="block md:hidden">
     <!-- TopNav from JSON -->
-<header class="w-full sticky top-0 z-[100] h-16 border-b-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-margin-mobile text-black" style="background-color: #B4D03A !important;">
-  <a href="index.html" class="flex items-center gap-2 no-underline text-black">
-    <img src="assets/logo-light.svg" alt="CornerStone logo" class="w-6 h-6 object-contain">
-    <span class="font-display text-[22px] font-black tracking-tighter uppercase text-black" style="font-family: 'Anton', sans-serif !important;">CornerStone</span>
+<header class="w-full sticky top-0 z-[100] h-[68px] border-b-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-4 text-black" style="background-color: #B4D03A !important;">
+  <a href="index.html" class="flex items-center gap-2.5 no-underline text-black pr-2">
+    <img src="assets/logo-light.svg" alt="CornerStone logo" class="w-6 h-6 object-contain" style="filter: drop-shadow(1px 1px 0 #f4f7dc) drop-shadow(2px 2px 0 #000000);">
+    <span class="font-display text-[22px] font-black tracking-[0.07em] uppercase leading-none" style="font-family: 'Anton', sans-serif !important; color: #10130b; text-shadow: 1px 1px 0 #f4f7dc, 2px 2px 0 #000000;">CornerStone</span>
   </a>
-  <button class="font-label-bold text-label-bold text-black border-2 border-black px-3 py-1 uppercase bg-white hover:bg-black hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">MENU</button>
+  <button class="font-label-bold text-label-bold text-black border-2 border-black min-w-[84px] px-3 py-[7px] leading-none text-center uppercase bg-white hover:bg-black hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">MENU</button>
 </header>
 <main>
 <!-- Hero Section -->
@@ -291,7 +291,7 @@
 <div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
 <div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">SOLUTIONS</div>
 <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">AI CHATBOTS</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6">$499</div>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiChatbot">$499</div>
 <p class="font-body-md text-body-md text-on-surface mb-4">RAG-powered support assistants trained on your knowledge base.</p>
 <ul class="space-y-2 font-label-bold text-label-bold text-on-surface-variant uppercase">
 <li>• Human Hand-off</li>
@@ -309,7 +309,7 @@
 <div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
 <div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">VOICE</div>
 <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">AI RECEPTIONISTS</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6">$899</div>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiVoice">$899</div>
 <div class="flex gap-2 mb-4">
 <span class="text-[10px] border border-on-surface-variant px-1">LIVEKIT</span>
 <span class="text-[10px] border border-on-surface-variant px-1">SUB-1S</span>
@@ -326,7 +326,7 @@
 <div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
 <div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">LEADS</div>
 <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">LEAD GENERATORS</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6">$999</div>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiLeads">$999</div>
 <p class="font-body-md text-body-md text-on-surface mb-4">Cold outbound and inbound qualifiers with CRM integration.</p>
 <div class="font-label-bold text-label-bold text-on-surface-variant uppercase">HubSpot / Salesforce</div>
 </div>
@@ -633,7 +633,7 @@
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--brand-dark)" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
                 <div>
                   <div class="ai-name">AI Chatbot Solutions</div>
-                  <div class="ai-cost">$499</div>
+                  <div class="ai-cost" data-price="aiChatbot">$499</div>
                 </div>
               </div>
               <p class="ai-desc">Custom RAG-powered customer support assistants that ingest your business data for accurate, hallucination-free, 24/7 engagement.</p>
@@ -666,7 +666,7 @@
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--brand-dark)" stroke-width="1.8"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                 <div>
                   <div class="ai-name">AI Voice Receptionists</div>
-                  <div class="ai-cost">$899</div>
+                  <div class="ai-cost" data-price="aiVoice">$899</div>
                 </div>
               </div>
               <p class="ai-desc">Ultra-low latency voice solutions that handle interruptions naturally, address FAQs, and book client endpoints directly into your calendar.</p>
@@ -693,7 +693,7 @@
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--brand-dark)" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                 <div>
                   <div class="ai-name">Automated Lead Generators</div>
-                  <div class="ai-cost">$999</div>
+                  <div class="ai-cost" data-price="aiLeads">$999</div>
                 </div>
               </div>
               <p class="ai-desc">Cold outbound logic and conversational inbound qualifiers that screen prospects, capture intent profiles, and sync instantly to your sales CRM.</p>
