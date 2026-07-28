@@ -522,8 +522,30 @@ document.head.appendChild(o)}initApollo();</script>
         <img src="../assets/logo-light.svg" alt="CornerStone logo" class="w-6 h-6 object-contain" style="filter: drop-shadow(1px 1px 0 #f4f7dc) drop-shadow(2px 2px 0 #000000);">
         <span class="font-display text-[22px] font-black tracking-[0.07em] uppercase leading-none" style="font-family: 'Anton', sans-serif !important; color: #10130b; text-shadow: 1px 1px 0 #f4f7dc, 2px 2px 0 #000000;">CornerStone</span>
       </a>
-      <button class="font-label-bold text-label-bold text-black border-2 border-black min-w-[84px] px-3 py-[7px] leading-none text-center uppercase bg-white hover:bg-black hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">MENU</button>
+      <button id="mobile-menu-open" class="font-label-bold text-label-bold text-black border-2 border-black min-w-[84px] px-3 py-[7px] leading-none text-center uppercase bg-white hover:bg-black hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">MENU</button>
     </header>
+
+    <!-- Mobile Navigation Overlay (Brutalist Theme) -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-[200] hidden flex-col bg-[#121414] text-white p-4">
+      <!-- Overlay Header -->
+      <div class="flex justify-between items-center h-[68px] border-b-2 border-[#B4D03A] pb-4 mb-8">
+        <a href="../index.html" class="flex items-center gap-2.5 no-underline">
+          <img src="../assets/logo-light.svg" alt="CornerStone logo" class="w-6 h-6 object-contain" style="filter: drop-shadow(1px 1px 0 #b4d03a) drop-shadow(2px 2px 0 #000000);">
+          <span class="font-display text-[22px] font-black tracking-[0.07em] uppercase leading-none text-primary" style="font-family: 'Anton', sans-serif !important;">CornerStone</span>
+        </a>
+        <button id="mobile-menu-close" class="font-label-bold text-label-bold text-black border-2 border-black min-w-[84px] px-3 py-[7px] leading-none text-center uppercase bg-[#ff5252] hover:bg-black hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px] active:shadow-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">CLOSE</button>
+      </div>
+      
+      <!-- Menu Links -->
+      <nav class="flex flex-col gap-5 flex-grow justify-center pb-20 px-2">
+        <a href="../index.html" class="block w-full text-center font-display text-3xl py-3 border-2 border-black bg-surface-container hover:bg-primary hover:text-black transition-all brutal-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none uppercase" style="font-family: 'Anton', sans-serif !important;">HOME</a>
+        <a href="work.html" class="block w-full text-center font-display text-3xl py-3 border-2 border-black bg-surface-container hover:bg-primary hover:text-black transition-all brutal-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none uppercase" style="font-family: 'Anton', sans-serif !important;">PORTFOLIO</a>
+        <a href="services.html" class="block w-full text-center font-display text-3xl py-3 border-2 border-black bg-surface-container hover:bg-primary hover:text-black transition-all brutal-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none uppercase" style="font-family: 'Anton', sans-serif !important;">SERVICES</a>
+        <a href="about.html" class="block w-full text-center font-display text-3xl py-3 border-2 border-black bg-surface-container hover:bg-primary hover:text-black transition-all brutal-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none uppercase" style="font-family: 'Anton', sans-serif !important;">ABOUT</a>
+        <a href="pricing.html" class="block w-full text-center font-display text-3xl py-3 border-2 border-black bg-surface-container hover:bg-primary hover:text-black transition-all brutal-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none uppercase" style="font-family: 'Anton', sans-serif !important;">PRICING</a>
+        <a href="contact.html" class="block w-full text-center font-display text-3xl py-3 border-2 border-black bg-[#B4D03A] text-black hover:bg-white transition-all brutal-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none uppercase" style="font-family: 'Anton', sans-serif !important;">START A PROJECT</a>
+      </nav>
+    </div>
     <main class="flex-grow">
       <!-- Hero Section -->
       <section class="bg-surface-container-lowest pt-16 pb-12 px-margin-mobile md:px-margin-desktop relative overflow-hidden">
@@ -1422,6 +1444,25 @@ document.head.appendChild(o)}initApollo();</script>
         }
       });
     });
+  </script>
+  <script>
+    /* ── Mobile Menu Toggle ── */
+    (function() {
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var overlay = document.getElementById('mobile-menu-overlay');
+      if (!openBtn || !closeBtn || !overlay) return;
+      openBtn.addEventListener('click', function() {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+      closeBtn.addEventListener('click', function() {
+        overlay.classList.remove('flex');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+    })();
   </script>
 </body>
 </html>
