@@ -11,25 +11,42 @@
   </script>
   <meta charset="UTF-8">
   <!-- SEO & Open Graph -->
-  <meta name="description" content="Browse live website samples built by CornerStone across clinics, dental, CA firms, travel agencies, gyms, interior designers, and more.">
+  <meta name="description" content="Explore how CornerStone helps companies improve operations, build scalable platforms, and create digital products that deliver measurable business value.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cornerstones.dev/pages/work.html">
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CornerStone">
-  <meta property="og:title" content="Portfolio — CornerStone | Live Site Samples">
-  <meta property="og:description" content="Explore live CornerStone website builds across 12+ industries — clinics, CAs, travel agencies, gyms, interior designers and more.">
+  <meta property="og:title" content="Our Work | Digital Solutions Built for Real Business Growth">
+  <meta property="og:description" content="Explore how CornerStone helps companies improve operations, build scalable platforms, and create digital products that deliver measurable business value.">
   <meta property="og:url" content="https://cornerstones.dev/pages/work.html">
-  <meta property="og:image" content="https://cornerstones.dev/assets/favicon.svg">
+  <meta property="og:image" content="https://cornerstones.dev/assets/og-image.jpg">
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Portfolio — CornerStone | Live Site Samples">
-  <meta name="twitter:description" content="Explore live CornerStone website builds across 12+ industries — clinics, CAs, travel agencies, gyms, interior designers and more.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our Work | Digital Solutions Built for Real Business Growth">
+  <meta name="twitter:description" content="Explore how CornerStone helps companies improve operations, build scalable platforms, and create digital products that deliver measurable business value.">
+  <meta name="twitter:image" content="https://cornerstones.dev/assets/og-image.jpg">
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Work — CornerStone | Live Website Samples by Industry</title>
+  <title>Our Work | Digital Solutions Built for Real Business Growth</title>
   <link rel="stylesheet" href="../style.css">
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "CornerStone Portfolio",
+    "description": "Explore how CornerStone helps companies improve operations, build scalable platforms, and create digital products that deliver measurable business value.",
+    "url": "https://cornerstones.dev/pages/work.html",
+    "mainEntity": {
+      "@type": "CreativeWorkCollection",
+      "name": "Digital Solutions Portfolio",
+      "description": "A collection of case studies and website builds spanning multiple industries including clinics, dental practices, CA firms, travel agencies, gyms, interior designers and more."
+    }
+  }
+  </script>
+  
   <style>
     /* ── Browser Mock & Controls Styles ───────────────────────── */
     .controls-wrapper {
@@ -298,10 +315,10 @@ document.head.appendChild(o)}initApollo();</script>
 <div class="px-4 mb-10">
 <h2 class="font-display text-4xl uppercase mb-6 tracking-tight">SELECTED_WORKS</h2>
 <div class="flex gap-3 overflow-x-auto hide-scrollbar sticky top-[84px] z-40 bg-zinc-950/80 backdrop-blur-md py-4 -mx-4 px-4">
-<button class="bg-lime text-black px-5 py-2 font-bold uppercase text-xs border-2 border-black shadow-[3px_3px_0px_0px_#000]">All</button>
-<button class="bg-zinc-900 text-white px-5 py-2 font-bold uppercase text-xs border-2 border-white/10">AI Agents</button>
-<button class="bg-zinc-900 text-white px-5 py-2 font-bold uppercase text-xs border-2 border-white/10">E-Commerce</button>
-<button class="bg-zinc-900 text-white px-5 py-2 font-bold uppercase text-xs border-2 border-white/10">SaaS</button>
+<button class="bg-lime text-black px-5 py-2 font-bold uppercase text-xs border-2 border-black shadow-[3px_3px_0px_0px_#000]" aria-label="Filter portfolio to show all projects">All</button>
+<button class="bg-zinc-900 text-white px-5 py-2 font-bold uppercase text-xs border-2 border-white/10" aria-label="Filter portfolio to show AI Agents projects">AI Agents</button>
+<button class="bg-zinc-900 text-white px-5 py-2 font-bold uppercase text-xs border-2 border-white/10" aria-label="Filter portfolio to show E-Commerce projects">E-Commerce</button>
+<button class="bg-zinc-900 text-white px-5 py-2 font-bold uppercase text-xs border-2 border-white/10" aria-label="Filter portfolio to show SaaS projects">SaaS</button>
 </div>
 </div>
 <div id="mobile-portfolio-cards" class="flex gap-6 overflow-x-auto px-4 pb-6 hide-scrollbar snap-x snap-mandatory"></div>
@@ -317,12 +334,12 @@ document.head.appendChild(o)}initApollo();</script>
   <div class="controls-wrapper">
     <div class="demo-bar">
       <label for="industrySelectMobile">1. Industry</label>
-      <select id="industrySelectMobile"></select>
+      <select id="industrySelectMobile" aria-label="Select industry to preview websites"></select>
     </div>
     <div class="demo-bar">
       <label for="clientSelectMobile">2. Website</label>
-      <select id="clientSelectMobile"></select>
-      <button id="openNewMobile" class="pill" style="white-space:nowrap; margin-left: auto;">Open in new tab ↗</button>
+      <select id="clientSelectMobile" aria-label="Select client website to preview"></select>
+      <button id="openNewMobile" class="pill" aria-label="Open selected website in a new tab" style="white-space:nowrap; margin-left: auto;">Open in new tab ↗</button>
     </div>
   </div>
 

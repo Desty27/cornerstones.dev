@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+Disallow: /misc/
+Disallow: /scratch/
+
+# Explicitly allow AI Search Engines & LLM Crawlers
+
+User-agent: CCBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://cornerstones.dev/sitemap.xml
