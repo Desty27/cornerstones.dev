@@ -464,7 +464,7 @@ document.head.appendChild(o)}initApollo();</script>
 <div class="bg-black border-2 border-zinc-800 p-6 rounded-lg relative">
 <div class="flex justify-between items-center mb-4">
 <h4 class="font-display text-xl">THE STARTER</h4>
-<span class="text-xl font-bold font-display">$99</span>
+<span class="text-xl font-bold font-display" data-price="starter">$99</span>
 </div>
 <ul class="text-xs text-zinc-400 space-y-3 mb-6">
 <li class="flex items-center gap-2"><span class="w-1 h-1 bg-lime"></span> Single Landing Page</li>
@@ -478,7 +478,7 @@ document.head.appendChild(o)}initApollo();</script>
 <div class="absolute -top-3 right-6 bg-lime text-black text-[10px] font-bold px-3 py-1 uppercase tracking-tighter">POPULAR</div>
 <div class="flex justify-between items-center mb-4">
 <h4 class="font-display text-xl">FULL BUILD</h4>
-<span class="text-xl font-bold font-display text-lime">$299+</span>
+<span class="text-xl font-bold font-display text-lime" data-price="professional" data-price-suffix="+">$299+</span>
 </div>
 <ul class="text-xs text-zinc-300 space-y-3 mb-6">
 <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-lime"></span> Custom SaaS / Web App</li>
@@ -712,6 +712,7 @@ document.head.appendChild(o)}initApollo();</script>
 </div>
 
   <script src="../script.js"></script>
+  <script src="../pricing-engine.js"></script>
   <script>
     (function(){
       const portfolioData = {

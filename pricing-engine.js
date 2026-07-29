@@ -31,45 +31,77 @@ const priceConfig = {
   audit: { USD: 190, EUR: 175, GBP: 145, CHF: 170, CAD: 260, AUD: 285, INR: toInrPrice(190) }
 };
 
-async function updatePricing() {
-  let currency = 'USD';
-  let symbol = '$';
+const supportedCurrencies = ['USD', 'EUR', 'GBP', 'CHF', 'CAD', 'AUD', 'INR'];
+const symbols = { USD: '$', EUR: '€', GBP: '£', CHF: 'CHF', CAD: 'CA$', AUD: 'A$', INR: '₹' };
+const currencyStorageKey = 'cs_currency';
 
-  try {
-    const res = await fetch('https://ipapi.co/currency/');
-    if (res.ok) {
-      const detected = (await res.text()).trim();
-      if (['USD', 'EUR', 'GBP', 'CHF', 'CAD', 'AUD', 'INR'].includes(detected)) {
-        currency = detected;
-      }
-    }
-  } catch (e) {
-    const locale = navigator.language || '';
-    if (locale.startsWith('en-GB')) { currency = 'GBP'; }
-    else if (locale.startsWith('fr') || locale.startsWith('de')) { currency = 'EUR'; }
-    else if (locale.startsWith('en-AU')) { currency = 'AUD'; }
-    else if (locale.startsWith('en-CA') || locale.startsWith('fr-CA')) { currency = 'CAD'; }
-    else if (locale.startsWith('en-IN') || locale.startsWith('hi')) { currency = 'INR'; }
-  }
+function formatAmount(amount, currency) {
+  if (typeof amount !== 'number') return String(amount);
+  const locale = currency === 'INR' ? 'en-IN' : 'en-US';
+  return amount.toLocaleString(locale);
+}
 
-  const symbols = { USD: '$', EUR: '€', GBP: '£', CHF: 'CHF\u00a0', CAD: 'CA$', AUD: 'A$', INR: '₹' };
-  symbol = symbols[currency] || '$';
+function formatMoney(plan, currency) {
+  if (!priceConfig[plan]) return '';
+  const value = priceConfig[plan][currency] || priceConfig[plan].USD;
+  const symbol = symbols[currency] || symbols.USD;
+  const formatted = formatAmount(value, currency);
+  return symbol === 'CHF' ? symbol + ' ' + formatted : symbol + formatted;
+}
+
+function renderPricing(currency) {
+  document.documentElement.setAttribute('data-currency', currency);
 
   document.querySelectorAll('[data-price]').forEach(function(el) {
     const plan = el.getAttribute('data-price');
-    if (priceConfig[plan]) {
-      const finalPrice = priceConfig[plan][currency] || priceConfig[plan]['USD'];
-      el.textContent = symbol + finalPrice;
-    }
+    if (!priceConfig[plan]) return;
+    const prefix = el.getAttribute('data-price-prefix') || '';
+    const suffix = el.getAttribute('data-price-suffix') || '';
+    el.textContent = prefix + formatMoney(plan, currency) + suffix;
   });
 
   document.querySelectorAll('[data-price-from]').forEach(function(el) {
     const plan = el.getAttribute('data-price-from');
-    if (priceConfig[plan]) {
-      const finalPrice = priceConfig[plan][currency] || priceConfig[plan]['USD'];
-      el.textContent = 'From ' + symbol + finalPrice;
-    }
+    if (!priceConfig[plan]) return;
+    el.textContent = 'From ' + formatMoney(plan, currency);
+  });
+
+  document.querySelectorAll('[data-currency-symbol]').forEach(function(el) {
+    el.textContent = symbols[currency] || symbols.USD;
+  });
+
+  document.querySelectorAll('[data-currency-code]').forEach(function(el) {
+    el.textContent = currency;
   });
 }
 
-window.addEventListener('DOMContentLoaded', updatePricing);
+async function updatePricing() {
+  let currency = 'USD';
+  const cached = localStorage.getItem(currencyStorageKey);
+  if (cached && supportedCurrencies.includes(cached)) {
+    currency = cached;
+  }
+
+  renderPricing(currency);
+
+  try {
+    const res = await fetch('https://ipapi.co/currency/');
+    if (!res.ok) {
+      localStorage.setItem(currencyStorageKey, currency);
+      return;
+    }
+
+    const detected = (await res.text()).trim().toUpperCase();
+    currency = supportedCurrencies.includes(detected) ? detected : 'USD';
+    localStorage.setItem(currencyStorageKey, currency);
+    renderPricing(currency);
+  } catch (e) {
+    localStorage.setItem(currencyStorageKey, currency);
+  }
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', updatePricing);
+} else {
+  updatePricing();
+}
