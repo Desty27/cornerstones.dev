@@ -40,7 +40,7 @@
   <style>
     #offer-popup {
       position: fixed; bottom: 28px; right: 24px; z-index: 9999;
-      width: min(360px, calc(100vw - 32px));
+      width: min(440px, calc(100vw - 32px));
       background: linear-gradient(145deg, #0f1826, #111d2e);
       border: 1px solid rgba(58,84,208,0.45); border-radius: 20px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04) inset;
@@ -67,7 +67,7 @@
     #offer-popup .op-tblock .n { display: block; font-size: 16px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; line-height: 1; }
     #offer-popup .op-tblock .u { display: block; font-size: 9px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; }
     #offer-popup .op-tsep { font-size: 14px; font-weight: 800; color: rgba(255,255,255,0.3); }
-    #offer-popup .op-cta { display: block; text-align: center; background: linear-gradient(90deg, #3a54d0, #5a6dff); color: #fff; text-decoration: none; font-size: 14px; font-weight: 800; padding: 11px 20px; border-radius: 12px; transition: opacity .2s, transform .15s; letter-spacing: 0.2px; }
+    #offer-popup .op-cta { display: block; text-align: center; background: #B4D03A; color: #06070f; text-decoration: none; font-size: 14px; font-weight: 800; padding: 11px 20px; border-radius: 12px; transition: opacity .2s, transform .15s; letter-spacing: 0.2px; }
     #offer-popup .op-cta:hover { opacity: .88; transform: translateY(-1px); }
     #offer-popup .op-free { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; font-weight: 700; color: #3acf78; justify-content: center; }
     @media (max-width: 767px) { #offer-popup { display: none !important; } }
@@ -89,7 +89,7 @@
     .testi-float .tf-quote { font-size: 13px; color: var(--muted); line-height: 1.6; font-style: italic; }
     .testi-float .tf-close { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,0.07); border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; }
     /* ── 3-Category Services Layout ── */
-    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: stretch; }
     .svc-category { margin-bottom: 60px; }
     .svc-category:last-child { margin-bottom: 0; }
     .svc-category-header { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
@@ -98,6 +98,19 @@
     .svc-cat-sub { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.6; }
     .svc-cat-divider { margin: 56px 0; border: 0; height: 1px; background: var(--border); }
     @media (max-width: 960px) { .services-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
+    /* ── FAQ accordion shared ── */
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s; }
+    .faq-item.open .faq-a { max-height: 300px; padding-top: 10px; }
+    .faq-q { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; user-select: none; }
+    .faq-q .arrow { transition: transform .3s; flex-shrink: 0; }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+    /* ── FAQ accordion (desktop) ── */
+    .idx-faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    .idx-faq-q { font-weight: 700; font-size: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; user-select: none; color: var(--text); }
+    .idx-faq-q .arrow { transition: transform .3s; flex-shrink: 0; color: var(--muted); }
+    .idx-faq-item.open .idx-faq-q .arrow { transform: rotate(180deg); }
+    .idx-faq-a { font-size: 14px; color: var(--muted); line-height: 1.65; max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s; }
+    .idx-faq-item.open .idx-faq-a { max-height: 300px; padding-top: 10px; }
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -253,122 +266,156 @@
 <!-- Abstract decorative element -->
 <div class="absolute top-1/4 right-0 w-64 h-64 bg-primary mix-blend-overlay opacity-20 rotate-45 transform translate-x-1/2"></div>
 </section>
-<!-- Core Packages -->
+<!-- Services -->
 <section class="px-margin-mobile md:px-margin-desktop py-block-gap bg-background border-b-2 border-surface-container-highest">
-<h2 class="font-display-lg text-display-lg text-on-background uppercase tracking-tighter mb-gutter border-b-2 border-surface-variant pb-4">CORE PACKAGES</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Card 1 -->
+<h2 class="font-display-lg text-display-lg text-on-background uppercase tracking-tighter mb-gutter border-b-2 border-surface-variant pb-4">SERVICES</h2>
+
+<!-- Category: Grow Revenue -->
+<div class="mb-10">
+<div class="mb-6">
+<h3 class="font-display-lg text-display-lg text-on-background uppercase tracking-tighter mb-1">GROW REVENUE</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Bringing more money through the door on autopilot.</p>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Tile 1: Revenue-Focused Websites -->
 <div class="bg-surface-container flex flex-col brutal-border">
 <div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
-<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">LAUNCH</div>
-<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Core Launch</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6"><span data-price="starter">$99</span><span class="text-body-md font-body-md text-on-surface-variant">/mo</span></div>
+<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">CMS</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Revenue-Focused Websites</h3>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="professional">$299</div>
 <ul class="space-y-3 font-body-md text-body-md text-on-surface">
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> 5 Page Architecture</li>
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Basic SEO Setup</li>
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Standard Hosting</li>
-</ul>
-</div>
-<div class="p-6 bg-surface-container-lowest">
-<p class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-2">Expected Impact</p>
-<p class="font-body-md text-body-md text-on-surface">Establish baseline digital authority.</p>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-surface-container flex flex-col brutal-border border-primary neo-shadow transform md:-translate-y-4">
-<div class="p-6 border-b-2 border-primary bg-surface-container-highest flex-grow relative overflow-hidden">
-<div class="absolute top-4 right-4 bg-primary text-on-primary font-label-bold text-label-bold px-2 py-1 rotate-12 uppercase brutal-border">POPULAR</div>
-<div class="bg-primary text-on-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4 brutal-border">GROWTH</div>
-<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Dynamic Growth</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6"><span data-price="professional">$299</span><span class="text-body-md font-body-md text-on-surface-variant">/mo</span></div>
-<ul class="space-y-3 font-body-md text-body-md text-on-surface">
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> CMS Integration</li>
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Advanced SEO Strategy</li>
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Premium Analytics</li>
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Monthly Strategy Call</li>
-</ul>
-</div>
-<div class="p-6 bg-primary text-on-primary">
-<p class="font-label-bold text-label-bold uppercase mb-2">Expected Impact</p>
-<p class="font-body-md text-body-md font-bold">200% Increase in qualified leads.</p>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-surface-container flex flex-col brutal-border">
-<div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
-<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">SCALE</div>
-<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Custom Overhaul</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6"><span data-price-from="overhaul">From $399</span><span class="text-body-md font-body-md text-on-surface-variant">/mo</span></div>
-<ul class="space-y-3 font-body-md text-body-md text-on-surface">
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Bespoke Web App</li>
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> E-Commerce Integration</li>
-<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Dedicated Support</li>
-</ul>
-</div>
-<div class="p-6 bg-surface-container-lowest">
-<p class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-2">Expected Impact</p>
-<p class="font-body-md text-body-md text-on-surface">Total market dominance.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Affiliate Banner -->
-<!-- SECTION 5: PREMIUM AI AUTOMATIONS -->
-<section class="px-margin-mobile md:px-margin-desktop py-block-gap bg-surface-container-lowest border-b-2 border-surface-container-highest">
-<div class="max-w-7xl mx-auto">
-<h2 class="font-display-lg text-display-lg text-on-background uppercase tracking-tighter mb-gutter border-b-2 border-primary pb-4">AI AUTOMATIONS</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Card 1 -->
-<div class="bg-surface-container flex flex-col brutal-border">
-<div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
-<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">SOLUTIONS</div>
-<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">AI CHATBOTS</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiChatbot">$499</div>
-<p class="font-body-md text-body-md text-on-surface mb-4">RAG-powered support assistants trained on your knowledge base.</p>
-<ul class="space-y-2 font-label-bold text-label-bold text-on-surface-variant uppercase">
-<li>• Human Hand-off</li>
-<li>• Multi-language</li>
-<li>• Knowledge Base Sync</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Edit website copy instantly yourself.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Sub-second mobile loading speeds.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Turns web visitors into phone calls.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Built-in local SEO ranking features.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Collects high-quality buyer inquiries.</li>
 </ul>
 </div>
 <div class="p-6 bg-primary text-on-primary">
 <p class="font-label-bold text-label-bold uppercase mb-1">ROI</p>
-<p class="font-body-md text-body-md font-bold">Resolves 80% of tier-1 support instantly.</p>
+<p class="font-body-md text-body-md font-bold">Take full control and generate more inquiries.</p>
 </div>
 </div>
-<!-- Card 2 -->
-<div class="bg-surface-container flex flex-col brutal-border">
-<div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
-<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">VOICE</div>
-<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">AI RECEPTIONISTS</h3>
-<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiVoice">$899</div>
-<div class="flex gap-2 mb-4">
-<span class="text-[10px] border border-on-surface-variant px-1">LIVEKIT</span>
-<span class="text-[10px] border border-on-surface-variant px-1">SUB-1S</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface">Low-latency voice solutions for 24/7 appointment booking.</p>
-</div>
-<div class="p-6 bg-primary text-on-primary">
-<p class="font-label-bold text-label-bold uppercase mb-1">ROI</p>
-<p class="font-body-md text-body-md font-bold">Zero missed calls. 24/7 booking.</p>
-</div>
-</div>
-<!-- Card 3 -->
+<!-- Tile 2: Automated Lead Engines -->
 <div class="bg-surface-container flex flex-col brutal-border">
 <div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
 <div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">LEADS</div>
-<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">LEAD GENERATORS</h3>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Automated Lead Engines</h3>
 <div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiLeads">$999</div>
-<p class="font-body-md text-body-md text-on-surface mb-4">Cold outbound and inbound qualifiers with CRM integration.</p>
-<div class="font-label-bold text-label-bold text-on-surface-variant uppercase">HubSpot / Salesforce</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Fast 60-second automated text replies.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Beats your competitors to the lead.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Books meetings straight to your calendar.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Plugs lead leaks in your pipeline.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Converts more inquiries into customers.</li>
+</ul>
 </div>
 <div class="p-6 bg-primary text-on-primary">
 <p class="font-label-bold text-label-bold uppercase mb-1">ROI</p>
-<p class="font-body-md text-body-md font-bold">Captures leads while you sleep.</p>
+<p class="font-body-md text-body-md font-bold">Reach new leads before your competitors do.</p>
 </div>
 </div>
 </div>
-<a class="mt-12 block w-full bg-primary text-on-primary text-center font-display-lg text-[32px] py-8 brutal-border neo-shadow hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all uppercase" href="pages/work.html">BUILD YOUR LEAD ENGINE →</a>
+</div>
+
+<div class="border-t-2 border-surface-container-highest my-10"></div>
+
+<!-- Category: Delight Customers -->
+<div class="mb-10">
+<div class="mb-6">
+<h3 class="font-display-lg text-display-lg text-on-background uppercase tracking-tighter mb-1">DELIGHT CUSTOMERS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Delivering a modern experience that keeps clients loyal.</p>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Tile 3: Client Portals -->
+<div class="bg-surface-container flex flex-col brutal-border">
+<div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
+<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">PORTALS</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Client Portals</h3>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price-from="overhaul">From $399</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> One place for your clients.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Kills &ldquo;Where is my update?&rdquo; emails.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Stops the hunt for missing files.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Automated invoices &amp; online payments.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Gives clients 24/7 dashboard access.</li>
+</ul>
+</div>
+<div class="p-6 bg-primary text-on-primary">
+<p class="font-label-bold text-label-bold uppercase mb-1">ROI</p>
+<p class="font-body-md text-body-md font-bold">Give your clients one secure place for everything.</p>
+</div>
+</div>
+<!-- Tile 4: 24/7 AI Receptionist -->
+<div class="bg-surface-container flex flex-col brutal-border">
+<div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
+<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">AI VOICE</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">24/7 AI Receptionist</h3>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiVoice">$899</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Answers customer phone calls 24/7.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Stops missed after-hours revenue loss.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Answers questions and books appointments.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Connects straight to your calendar.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Scales support without hiring staff.</li>
+</ul>
+</div>
+<div class="p-6 bg-primary text-on-primary">
+<p class="font-label-bold text-label-bold uppercase mb-1">ROI</p>
+<p class="font-body-md text-body-md font-bold">Capture every sales opportunity, even after hours.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="border-t-2 border-surface-container-highest my-10"></div>
+
+<!-- Category: Scale Operations -->
+<div>
+<div class="mb-6">
+<h3 class="font-display-lg text-display-lg text-on-background uppercase tracking-tighter mb-1">SCALE OPERATIONS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Eliminating manual bottlenecks to free up your staff.</p>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Tile 5: Business Automation -->
+<div class="bg-surface-container flex flex-col brutal-border">
+<div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
+<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">AUTOMATE</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Business Automation</h3>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="crm">$290</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Free your team for growth.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Eliminate repetitive admin work.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Syncs CRM, emails, and accounting.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Puts client scheduling on autopilot.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Reduces costly manual entry errors.</li>
+</ul>
+</div>
+<div class="p-6 bg-primary text-on-primary">
+<p class="font-label-bold text-label-bold uppercase mb-1">ROI</p>
+<p class="font-body-md text-body-md font-bold">Free your team to focus on work that grows the company.</p>
+</div>
+</div>
+<!-- Tile 6: Wholesale B2B E-Com -->
+<div class="bg-surface-container flex flex-col brutal-border">
+<div class="p-6 border-b-2 border-black bg-surface-container-high flex-grow">
+<div class="bg-black text-primary font-label-bold text-label-bold uppercase px-3 py-1 inline-block mb-4">B2B</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2 uppercase">Wholesale B2B E-Com</h3>
+<div class="font-headline-lg text-headline-lg text-primary mb-6" data-price="aiChatbot">$499</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Frictionless wholesale ordering.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Replaces outdated PDF order sheets.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Displays automatic tiered dealer pricing.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Lets distributors bulk-buy in seconds.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-1">check</span> Increase repeat wholesale orders easily.</li>
+</ul>
+</div>
+<div class="p-6 bg-primary text-on-primary">
+<p class="font-label-bold text-label-bold uppercase mb-1">ROI</p>
+<p class="font-body-md text-body-md font-bold">Turn manual dealer orders into instant recurring revenue.</p>
+</div>
+</div>
+</div>
 </div>
 </section>
 <!-- SECTION 6: THE TRUST MATRIX -->
@@ -418,8 +465,61 @@
                 </a>
 </div>
 </section>
+<!-- FAQ -->
+<section class="px-margin-mobile md:px-margin-desktop py-block-gap bg-background border-b-2 border-surface-container-highest">
+<h2 class="font-display-lg text-display-lg text-on-background uppercase tracking-tighter mb-gutter border-b-2 border-surface-variant pb-4">FAQ</h2>
+<div class="space-y-0 border-t-2 border-black">
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq1" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Do I own everything after the project is finished?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq1"><strong>Yes.</strong> Once the project is completed and paid for, it&rsquo;s yours. You&rsquo;ll have full ownership of your website or system.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq2" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Is this a monthly subscription?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq2"><strong>No.</strong> Every project is a one-time payment. We only charge a monthly maintenance fee if you want ongoing support, updates, or new features.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq3" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">What&rsquo;s included in the monthly maintenance?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq3">We keep everything running smoothly with security updates, backups, bug fixes, performance monitoring, and small content changes. Larger feature requests are quoted separately.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq4" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">How long does a project usually take?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq4">Most projects are completed within <strong>2&ndash;6 weeks</strong>, depending on the size and complexity.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq5" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Can you redesign my existing website?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq5"><strong>Absolutely.</strong> We can improve your current website or build a completely new one if that&rsquo;s the better option.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq6" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Will my website work on mobile devices?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq6"><strong>Yes.</strong> Every website we build is fully responsive and works across phones, tablets, and desktops.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq7" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Can I update the website myself?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq7"><strong>Yes.</strong> We build websites so you can easily edit text, images, blogs, and other content without needing a developer.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq8" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Can my website grow as my business grows?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq8"><strong>Definitely.</strong> We build with future growth in mind, so new features can be added whenever your business needs them.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq9" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Do you provide hosting and domains?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq9">We can help you set up hosting and your domain, or work with your existing provider&mdash;whichever you prefer.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq10" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">What happens if I need changes after launch?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq10">We&rsquo;re here to help. Small changes can be covered through a maintenance plan, while larger upgrades are quoted based on the work involved.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq11" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">Do you work with businesses outside your city or country?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq11"><strong>Yes.</strong> We work with businesses remotely and communicate through email, phone, and video calls.</div>
+</div>
+<div class="faq-item !border-b-2 !border-black !py-0">
+  <div class="faq-q !text-sm bg-surface-container-low border-0 px-4 py-4" id="mhfq12" aria-expanded="false" role="button" tabindex="0"><span class="font-label-bold uppercase">How do we get started?</span><span class="arrow material-symbols-outlined text-base">expand_more</span></div>
+  <div class="faq-a px-4 !text-sm" aria-labelledby="mhfq12">It starts with a quick conversation about your business and goals. We&rsquo;ll recommend the best solution, provide a fixed quote, and begin once everything is approved.</div>
+</div>
+</div>
+</section>
 </main>
-<!-- Footer from JSON -->
 <footer class="w-full mt-block-gap flex flex-col gap-base px-margin-mobile py-gutter bg-surface-container-lowest border-t-2 border-on-surface">
 <div class="font-display-lg text-[32px] tracking-tighter text-primary mb-4">CORNERSTONE</div>
 <div class="flex flex-col md:flex-row gap-4 md:gap-8 mb-8 font-body-md text-body-md">
@@ -804,9 +904,70 @@
           <a href="pages/services.html" class="affiliate-btn">BECOME A PARTNER →</a>
         </div>
       </section>
-    </main>
 
-    <!-- ══ SECTION 9: ACCESSIBLE FOOTER SYSTEM ══ -->
+      <!-- ══ SECTION 9: FAQ ══ -->
+      <section id="home-faq" class="anchor-pad">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="label">FAQ</div>
+              <h2>Common questions answered.</h2>
+            </div>
+            <span class="pill">Quick answers</span>
+          </div>
+          <div style="max-width:720px;">
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq1" aria-expanded="false" role="button" tabindex="0">Do I own everything after the project is finished?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq1"><strong>Yes.</strong> Once the project is completed and paid for, it&rsquo;s yours. You&rsquo;ll have full ownership of your website or system.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq2" aria-expanded="false" role="button" tabindex="0">Is this a monthly subscription?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq2"><strong>No.</strong> Every project is a one-time payment. We only charge a monthly maintenance fee if you want ongoing support, updates, or new features.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq3" aria-expanded="false" role="button" tabindex="0">What&rsquo;s included in the monthly maintenance?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq3">We keep everything running smoothly with security updates, backups, bug fixes, performance monitoring, and small content changes. Larger feature requests are quoted separately.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq4" aria-expanded="false" role="button" tabindex="0">How long does a project usually take?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq4">Most projects are completed within <strong>2&ndash;6 weeks</strong>, depending on the size and complexity.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq5" aria-expanded="false" role="button" tabindex="0">Can you redesign my existing website instead of building a new one?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq5"><strong>Absolutely.</strong> We can improve your current website or build a completely new one if that&rsquo;s the better option.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq6" aria-expanded="false" role="button" tabindex="0">Will my website work on mobile devices?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq6"><strong>Yes.</strong> Every website we build is fully responsive and works across phones, tablets, and desktops.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq7" aria-expanded="false" role="button" tabindex="0">Can I update the website myself?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq7"><strong>Yes.</strong> We build websites so you can easily edit text, images, blogs, and other content without needing a developer.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq8" aria-expanded="false" role="button" tabindex="0">Can my website grow as my business grows?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq8"><strong>Definitely.</strong> We build with future growth in mind, so new features can be added whenever your business needs them.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq9" aria-expanded="false" role="button" tabindex="0">Do you provide hosting and domains?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq9">We can help you set up hosting and your domain, or work with your existing provider&mdash;whichever you prefer.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq10" aria-expanded="false" role="button" tabindex="0">What happens if I need changes after launch?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq10">We&rsquo;re here to help. Small changes can be covered through a maintenance plan, while larger upgrades are quoted based on the work involved.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq11" aria-expanded="false" role="button" tabindex="0">Do you work with businesses outside your city or country?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq11"><strong>Yes.</strong> We work with businesses remotely and communicate through email, phone, and video calls.</div>
+            </div>
+            <div class="idx-faq-item">
+              <div class="idx-faq-q" id="hfq12" aria-expanded="false" role="button" tabindex="0">How do we get started?<span class="arrow">▾</span></div>
+              <div class="idx-faq-a" aria-labelledby="hfq12">It starts with a quick conversation about your business and goals. We&rsquo;ll recommend the best solution, provide a fixed quote, and begin once everything is approved.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
     <footer data-scroll-section>
       <div class="wrap footer-grid-new">
         <div class="footer-brand">
@@ -864,37 +1025,55 @@
   <!-- ══ Pricing Offer Popup ══ -->
   <div id="offer-popup" role="dialog" aria-label="Limited time pricing offer" aria-modal="false">
     <button class="op-close" id="op-close-btn" aria-label="Dismiss offer">✕</button>
-    <div class="op-badge">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-      Special Pricing
+    <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.07);">
+      <h4 style="margin:0 0 3px; padding-right:24px;">Services Overview</h4>
+      <p style="margin:0; font-size:12px; color:rgba(255,255,255,0.4); font-weight:600;">Flat-rate, one-time builds. No hidden fees.</p>
     </div>
-    <h4>Premium sites, engineered to convert.</h4>
-    <p class="op-sub">Flat-rate website packages — no hidden fees, deployed on global edge infrastructure.</p>
-    <div class="op-prices">
-      <div class="op-price-item">
-        <div class="name">Starter</div>
-        <div class="now" data-price="starter">$99</div>
+    <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+      <!-- Grow Revenue -->
+      <div style="padding:7px 10px; background:rgba(180,208,58,0.06); border-radius:8px; border:1px solid rgba(180,208,58,0.18); border-left:3px solid #B4D03A;">
+        <div style="font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#B4D03A; margin-bottom:5px;">Grow Revenue</div>
+        <div style="display:flex; gap:6px;">
+          <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:6px; padding:5px 8px;">
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:1px;">Revenue Websites</div>
+            <div style="font-size:15px; font-weight:900; color:#B4D03A;" data-price="professional">$299</div>
+          </div>
+          <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:6px; padding:5px 8px;">
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:1px;">Lead Engines</div>
+            <div style="font-size:15px; font-weight:900; color:#B4D03A;" data-price="aiLeads">$999</div>
+          </div>
+        </div>
       </div>
-      <div class="op-price-item" style="border-color:rgba(58,84,208,0.4); background:rgba(58,84,208,0.12);">
-        <div class="name">Professional</div>
-        <div class="now" data-price="professional">$299</div>
+      <!-- Delight Customers -->
+      <div style="padding:7px 10px; background:rgba(45,75,79,0.18); border-radius:8px; border:1px solid rgba(45,75,79,0.4); border-left:3px solid #2d4b4f;">
+        <div style="font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#9bbbbf; margin-bottom:5px;">Delight Customers</div>
+        <div style="display:flex; gap:6px;">
+          <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:6px; padding:5px 8px;">
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:1px;">Client Portals</div>
+            <div style="font-size:15px; font-weight:900; color:#c8e8ed;" data-price-from="overhaul">From $399</div>
+          </div>
+          <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:6px; padding:5px 8px;">
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:1px;">AI Receptionist</div>
+            <div style="font-size:15px; font-weight:900; color:#c8e8ed;" data-price="aiVoice">$899</div>
+          </div>
+        </div>
+      </div>
+      <!-- Scale Operations -->
+      <div style="padding:7px 10px; background:rgba(0,0,0,0.22); border-radius:8px; border:1px solid rgba(255,255,255,0.06); border-left:3px solid #454836;">
+        <div style="font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#90937d; margin-bottom:5px;">Scale Operations</div>
+        <div style="display:flex; gap:6px;">
+          <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:6px; padding:5px 8px;">
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:1px;">Business Automation</div>
+            <div style="font-size:15px; font-weight:900; color:#e0e0e0;" data-price="crm">$290</div>
+          </div>
+          <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:6px; padding:5px 8px;">
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:1px;">Wholesale B2B E-Com</div>
+            <div style="font-size:15px; font-weight:900; color:#e0e0e0;" data-price="aiChatbot">$499</div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="op-timer">
-      <span class="lbl">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-        Ends in
-      </span>
-      <div class="op-timer-blocks">
-        <div class="op-tblock"><span class="n" id="op-h">12</span><span class="u">hr</span></div>
-        <span class="op-tsep">:</span>
-        <div class="op-tblock"><span class="n" id="op-m">00</span><span class="u">min</span></div>
-        <span class="op-tsep">:</span>
-        <div class="op-tblock"><span class="n" id="op-s">00</span><span class="u">sec</span></div>
-      </div>
-    </div>
-    <a class="op-cta" href="pages/pricing.html">View all packages →</a>
-    <div class="op-free">✓ Deployed on serverless global edge</div>
+    <a class="op-cta" href="pages/pricing.html">View all services →</a>
   </div>
 
   <script>
@@ -914,11 +1093,15 @@
         return fresh;
       }
       function tick(endTime) {
+        var hEl = document.getElementById('op-h');
+        var mEl = document.getElementById('op-m');
+        var sEl = document.getElementById('op-s');
+        if (!hEl) return;
         var diff = endTime - Date.now();
         if (diff <= 0) { endTime = Date.now() + DURATION_MS; localStorage.setItem(STORAGE_KEY, endTime); diff = DURATION_MS; }
-        document.getElementById('op-h').textContent = pad(Math.floor(diff / 3600000));
-        document.getElementById('op-m').textContent = pad(Math.floor((diff % 3600000) / 60000));
-        document.getElementById('op-s').textContent = pad(Math.floor((diff % 60000) / 1000));
+        hEl.textContent = pad(Math.floor(diff / 3600000));
+        mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
       }
       function showPopup() { var endTime = getEndTime(); tick(endTime); timerInterval = setInterval(function () { tick(getEndTime()); }, 1000); setTimeout(function () { popup.classList.add('visible'); }, 2200); }
       function dismissPopup() { popup.classList.remove('visible'); clearInterval(timerInterval); }
@@ -1062,6 +1245,24 @@
         document.body.style.overflow = '';
       });
     })();
+  </script>
+  <script>
+    /* ── Home page FAQ accordion ── */
+    document.querySelectorAll('.idx-faq-q, .faq-q').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = btn.closest('.idx-faq-item') || btn.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.idx-faq-item.open, .faq-item.open').forEach(function(i) {
+          i.classList.remove('open');
+          var q = i.querySelector('.idx-faq-q, .faq-q');
+          if (q) q.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+      btn.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      });
+    });
   </script>
 </body>
 </html>
