@@ -667,18 +667,22 @@ document.head.appendChild(o)}initApollo();</script>
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="label">Our Portfolio & Design Inspiration</div>
-            <h2 class="reveal-text">Explore high-converting templates by industry.</h2>
+            <div class="label">Our Portfolio</div>
+            <h2 class="reveal-text">Explore Live previews of our past clients</h2>
           </div>
         </div>
 
         <div class="controls-wrapper">
-          <div class="demo-bar">
-            <label for="industrySelect">1. Industry</label>
-            <select id="industrySelect"></select>
+          <div class="category-tabs" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+            <button class="category-tab active" data-category="shopify" style="padding:8px 16px; border-radius:999px; border:1px solid var(--border); background:var(--primary); color:#000; font-weight:700; cursor:pointer;">Shopify Store</button>
+            <button class="category-tab" data-category="ecommerce" style="padding:8px 16px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text); font-weight:700; cursor:pointer;">E-Commerce</button>
+            <button class="category-tab" data-category="b2b" style="padding:8px 16px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text); font-weight:700; cursor:pointer;">B2B Wholesale</button>
+            <button class="category-tab" data-category="ai" style="padding:8px 16px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text); font-weight:700; cursor:pointer;">AI Automation</button>
+            <button class="category-tab" data-category="website" style="padding:8px 16px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text); font-weight:700; cursor:pointer;">Website Build</button>
           </div>
-          <div class="demo-bar">
-            <label for="clientSelect">2. Website</label>
+          <div id="filtersContainer"></div>
+          <div class="demo-bar" style="align-items:center;">
+            <label for="clientSelect">Website</label>
             <select id="clientSelect"></select>
             <button id="openNew" class="pill" style="white-space:nowrap; margin-left: auto;">Open in new tab ↗</button>
           </div>
@@ -764,6 +768,114 @@ document.head.appendChild(o)}initApollo();</script>
   <script src="../pricing-engine.js"></script>
   <script>
     (function(){
+      const categoryData = {
+        shopify: {
+          filters: [
+            {
+              label: "Platform Origin",
+              options: [
+                {value: "woo-to-shopify", label: "WooCommerce to Shopify Migration", sites: [
+                  {name: "thepangaia.com", url: "https://thepangaia.com/"}
+                ]},
+                {value: "headless", label: "Custom Headless Shopify", sites: [
+                  {name: "chupi.com", url: "https://chupi.com/"}
+                ]},
+                {value: "liquid", label: "Core Shopify Liquid Build", sites: [
+                  {name: "gymshark.com", url: "https://gymshark.com/"},
+                  {name: "packagefreeshop.com", url: "https://packagefreeshop.com/"}
+                ]},
+                {value: "apps", label: "Custom App Integrations", sites: [
+                  {name: "blume.com", url: "https://blume.com/"}
+                ]}
+              ]
+            }
+          ]
+        },
+        ecommerce: {
+          filters: [
+            {
+              label: "Category",
+              options: [
+                {value: "apparel", label: "Apparel & Fashion", sites: [
+                  {name: "kotn.com", url: "https://kotn.com/"}
+                ]},
+                {value: "foodbev", label: "Food & Beverage", sites: [
+                  {name: "drinkghia.com", url: "https://drinkghia.com/"},
+                  {name: "mothdrinks.com", url: "https://mothdrinks.com/"}
+                ]},
+                {value: "healthbeauty", label: "Health & Beauty", sites: [
+                  {name: "typology.com", url: "https://typology.com/"},
+                  {name: "plenaire.co", url: "https://plenaire.co/"}
+                ]},
+                {value: "home", label: "Home & Living", sites: [
+                  {name: "swooneditions.com", url: "https://swooneditions.com/"},
+                  {name: "dtalemodern.com", url: "https://dtalemodern.com/"}
+                ]}
+              ]
+            }
+          ]
+        },
+        b2b: {
+          filters: [
+            {
+              label: "Buyer Type",
+              options: [
+                {value: "industrial", label: "Industrial Manufacturers", sites: [
+                  {name: "protolabs.com", url: "https://www.protolabs.com/"},
+                  {name: "xometry.com", url: "https://www.xometry.com/"}
+                ]},
+                {value: "bulk", label: "Bulk Consumer Brands", sites: [
+                  {name: "faire.com", url: "https://www.faire.com/"}
+                ]},
+                {value: "gifting", label: "Corporate Gifting", sites: [
+                  {name: "loopandtie.com", url: "https://loopandtie.com/"}
+                ]}
+              ]
+            }
+          ]
+        },
+        ai: {
+          filters: [
+            {
+              label: "Automation Target",
+              options: [
+                {value: "leadgen", label: "Lead Generation Pipelines", sites: [
+                  {name: "clay.com", url: "https://www.clay.com/"}
+                ]},
+                {value: "sync", label: "Internal Software Sync (CRM/Accounting)", sites: [
+                  {name: "folk.app", url: "https://folk.app/"}
+                ]},
+                {value: "onboarding", label: "Employee/Customer Onboarding", sites: [
+                  {name: "trainual.com", url: "https://trainual.com/"}
+                ]}
+              ]
+            }
+          ]
+        },
+        website: {
+          filters: [
+            {
+              label: "Industry",
+              options: [
+                {value: "clinic", label: "Clinic", portfolioKey: "Clinic"},
+                {value: "dental", label: "Dental", portfolioKey: "Dental"},
+                {value: "physio", label: "Physio", portfolioKey: "Physio"},
+                {value: "ayurveda", label: "Ayurveda", portfolioKey: "Ayurveda"},
+                {value: "ca", label: "Chartered Accountant / Tax", portfolioKey: "Chartered Accountant / Tax"},
+                {value: "insurance", label: "Insurance Agency", portfolioKey: "Insurance Agency"},
+                {value: "travel", label: "Travel Agency", portfolioKey: "Travel Agency"},
+                {value: "coaching", label: "Coaching / Educational", portfolioKey: "Coaching / Educational"},
+                {value: "dance", label: "Dance School", portfolioKey: "Dance School"},
+                {value: "gym", label: "Gym / Fitness Center", portfolioKey: "Gym / Fitness Center"},
+                {value: "photo", label: "Photography Studio", portfolioKey: "Photography Studio"},
+                {value: "event", label: "Event / Wedding Planner", portfolioKey: "Event / Wedding Planner"},
+                {value: "interior", label: "Interior Designer", portfolioKey: "Interior Designer"}
+              ]
+            }
+          ]
+        }
+      };
+
       const portfolioData = {
         "Clinic": [
           {name: "Corner-Stone Clinic 1", url: "https://corner-stone.me/clinic-1/"},
@@ -868,85 +980,325 @@ document.head.appendChild(o)}initApollo();</script>
       const DEFAULT_INDUSTRY = 'Travel Agency';
       const DEFAULT_CLIENT_NAME = 'Urban Yatra';
 
-      function initPortfolioPreview(config) {
-        const industry = document.getElementById(config.industryId);
-        const client = document.getElementById(config.clientId);
+      function initCategoryFilters(config) {
+        const tabs = document.querySelectorAll(config.tabSelector + ' .category-tab');
+        const filtersContainer = document.getElementById(config.filtersContainerId);
+        const clientSelect = document.getElementById(config.clientSelectId);
         const frame = document.getElementById(config.frameId);
         const urlBar = document.getElementById(config.urlBarId);
         const openButton = document.getElementById(config.openBtnId);
 
-        if (!industry || !client || !frame || !urlBar) return;
+        if (!tabs.length || !filtersContainer || !clientSelect || !frame || !urlBar) return;
 
-        industries.forEach(ind => {
-          const option = document.createElement('option');
-          option.value = ind;
-          option.textContent = ind;
-          industry.appendChild(option);
-        });
+        let currentCategory = 'shopify';
+        const dynamicSelects = [];
 
-        function updateClientOptions() {
-          const selectedIndustry = industry.value;
-          const clients = portfolioData[selectedIndustry] || [];
-          client.innerHTML = '';
-
-          clients.forEach(entry => {
-            const option = document.createElement('option');
-            option.value = entry.url;
-            option.textContent = entry.name;
-            client.appendChild(option);
-          });
-
-          updateFrameUrl();
+        function clearFilters() {
+          filtersContainer.innerHTML = '';
+          dynamicSelects.length = 0;
         }
 
-        function updateFrameUrl() {
-          const url = client.value;
+        function populateClientSelect(sites) {
+          clientSelect.innerHTML = '';
+          if (!sites || sites.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'No sites';
+            clientSelect.appendChild(opt);
+            frame.src = 'about:blank';
+            urlBar.textContent = 'https://cornerstones.dev/';
+            return;
+          }
+          sites.forEach((site, idx) => {
+            const opt = document.createElement('option');
+            opt.value = site.url;
+            opt.textContent = site.name;
+            clientSelect.appendChild(opt);
+          });
+          clientSelect.value = sites[0].url;
+          frame.src = sites[0].url;
+          urlBar.textContent = sites[0].url;
+        }
+
+        function updateFrame() {
+          const url = clientSelect.value;
           if (url) {
             frame.src = url;
             urlBar.textContent = url;
           }
         }
 
-        industry.addEventListener('change', updateClientOptions);
-        client.addEventListener('change', updateFrameUrl);
-
+        clientSelect.addEventListener('change', updateFrame);
         if (openButton) {
           openButton.addEventListener('click', function() {
-            const url = client.value;
-            if (url) {
-              window.open(url, '_blank', 'noopener,noreferrer');
-            }
+            const url = clientSelect.value;
+            if (url) window.open(url, '_blank', 'noopener,noreferrer');
           });
         }
 
-        if (industries.length > 0) {
-          industry.value = industries.includes(DEFAULT_INDUSTRY) ? DEFAULT_INDUSTRY : industries[0];
-          updateClientOptions();
-
-          const defaultClients = portfolioData[industry.value] || [];
-          const defaultClient = defaultClients.find(entry => entry.name === DEFAULT_CLIENT_NAME);
-          if (defaultClient) {
-            client.value = defaultClient.url;
-            updateFrameUrl();
+        function renderFilters() {
+          clearFilters();
+          const cat = categoryData[currentCategory];
+          if (!cat || !cat.filters) {
+            populateClientSelect([]);
+            return;
           }
+          cat.filters.forEach((filter, fIdx) => {
+            const bar = document.createElement('div');
+            bar.className = 'demo-bar';
+            const label = document.createElement('label');
+            label.textContent = filter.label;
+            const select = document.createElement('select');
+            select.dataset.filterIndex = fIdx;
+            if (filter.options && filter.options.length) {
+              filter.options.forEach((opt, oIdx) => {
+                const optionEl = document.createElement('option');
+                optionEl.value = opt.value || oIdx;
+                optionEl.textContent = opt.label;
+                if (opt.portfolioKey) optionEl.dataset.portfolioKey = opt.portfolioKey;
+                if (opt.sites) optionEl.dataset.sites = JSON.stringify(opt.sites);
+                select.appendChild(optionEl);
+              });
+            }
+            bar.appendChild(label);
+            bar.appendChild(select);
+            filtersContainer.appendChild(bar);
+            dynamicSelects.push(select);
+          });
+          // handle changes
+          dynamicSelects.forEach((sel, idx) => {
+            sel.onchange = function() {
+              handleFilterChange();
+            };
+          });
+          handleFilterChange();
         }
+
+        function handleFilterChange() {
+          const cat = categoryData[currentCategory];
+          if (!cat || !cat.filters) {
+            populateClientSelect([]);
+            return;
+          }
+          if (currentCategory === 'website') {
+            const industrySel = dynamicSelects[0];
+            if (!industrySel) { populateClientSelect([]); return; }
+            const opt = industrySel.options[industrySel.selectedIndex];
+            const pKey = opt.dataset.portfolioKey;
+            if (!pKey || !portfolioData[pKey]) {
+              populateClientSelect([]);
+              return;
+            }
+            const sites = portfolioData[pKey];
+            populateClientSelect(sites);
+            return;
+          }
+          // other categories - use first select's sites
+          const firstSel = dynamicSelects[0];
+          if (!firstSel) { populateClientSelect([]); return; }
+          const firstOpt = firstSel.options[firstSel.selectedIndex];
+          let sites = [];
+          if (firstOpt.dataset.sites) {
+            try { sites = JSON.parse(firstOpt.dataset.sites); } catch(e) { sites = []; }
+          }
+          populateClientSelect(sites);
+        }
+
+        tabs.forEach(tab => {
+          tab.addEventListener('click', function() {
+            tabs.forEach(t => {
+              t.classList.remove('active');
+              t.style.background = 'transparent';
+              t.style.color = 'var(--text)';
+            });
+            this.classList.add('active');
+            this.style.background = 'var(--primary)';
+            this.style.color = '#000';
+            currentCategory = this.dataset.category;
+            renderFilters();
+          });
+        });
+
+        renderFilters();
       }
 
-      initPortfolioPreview({
-        industryId: 'industrySelect',
-        clientId: 'clientSelect',
-        frameId: 'previewFrame',
-        urlBarId: 'demoUrlBar',
-        openBtnId: 'openNew'
+      // Desktop
+      initCategoryFilters({
+        tabSelector: '#live-templates .controls-wrapper',
+        filtersContainerId: null // will find inside wrapper
       });
+      // better: pass container
+      (function(){
+        const wrapper = document.querySelector('#live-templates .controls-wrapper');
+        if (!wrapper) return;
+        const tabs = wrapper.querySelectorAll('.category-tab');
+        const filtersContainer = document.createElement('div');
+        wrapper.insertBefore(filtersContainer, wrapper.querySelector('.demo-bar'));
+        // wire up
+        let currentCategory = 'shopify';
+        const dynamicSelects = [];
+        function clearFilters(){ filtersContainer.innerHTML=''; dynamicSelects.length=0; }
+        function populateClientSelect(sites){
+          const clientSelect = document.getElementById('clientSelect');
+          const frame = document.getElementById('previewFrame');
+          const urlBar = document.getElementById('demoUrlBar');
+          if (!clientSelect) return;
+          clientSelect.innerHTML='';
+          if(!sites||sites.length===0){ const o=document.createElement('option'); o.value=''; o.textContent='No sites'; clientSelect.appendChild(o); if(frame){frame.src='about:blank';} if(urlBar){urlBar.textContent='https://cornerstones.dev/';} return; }
+          sites.forEach(s=>{ const o=document.createElement('option'); o.value=s.url; o.textContent=s.name; clientSelect.appendChild(o); });
+          clientSelect.value=sites[0].url;
+          if(frame){frame.src=sites[0].url;} if(urlBar){urlBar.textContent=sites[0].url;}
+        }
+        const clientSelectD = document.getElementById('clientSelect');
+        const frameD = document.getElementById('previewFrame');
+        const urlBarD = document.getElementById('demoUrlBar');
+        const openD = document.getElementById('openNew');
+        if(clientSelectD){ clientSelectD.addEventListener('change', function(){ const url=this.value; if(url&&frameD){frameD.src=url; if(urlBarD)urlBarD.textContent=url;} }); }
+        if(openD){ openD.addEventListener('click', function(){ const url=clientSelectD?clientSelectD.value:''; if(url) window.open(url,'_blank','noopener,noreferrer'); }); }
+        function renderFilters(){
+          clearFilters();
+          const cat = categoryData[currentCategory];
+          if(!cat||!cat.filters){ populateClientSelect([]); return; }
+          cat.filters.forEach((filter,fIdx)=>{
+            const bar=document.createElement('div'); bar.className='demo-bar';
+            const label=document.createElement('label'); label.textContent=filter.label;
+            const select=document.createElement('select'); select.dataset.filterIndex=fIdx;
+            if(filter.options){
+              filter.options.forEach((opt,oIdx)=>{
+                const oel=document.createElement('option'); oel.value=opt.value||oIdx; oel.textContent=opt.label;
+                if(opt.portfolioKey) oel.dataset.portfolioKey=opt.portfolioKey;
+                if(opt.sites) oel.dataset.sites=JSON.stringify(opt.sites);
+                select.appendChild(oel);
+              });
+            }
+            bar.appendChild(label); bar.appendChild(select); filtersContainer.appendChild(bar); dynamicSelects.push(select);
+          });
+          dynamicSelects.forEach(sel=>{ sel.onchange=handleFilterChange; });
+          handleFilterChange();
+        }
+        function handleFilterChange(){
+          const cat = categoryData[currentCategory];
+          if(!cat||!cat.filters){ populateClientSelect([]); return; }
+          if(currentCategory==='website'){
+            const industrySel=dynamicSelects[0];
+            if(!industrySel){ populateClientSelect([]); return; }
+            const opt=industrySel.options[industrySel.selectedIndex];
+            const pKey=opt.dataset.portfolioKey;
+            if(!pKey||!portfolioData[pKey]){
+              populateClientSelect([]); return;
+            }
+            const sites=portfolioData[pKey];
+            populateClientSelect(sites);
+            return;
+          }
+          const firstSel=dynamicSelects[0];
+          if(!firstSel){ populateClientSelect([]); return; }
+          const firstOpt=firstSel.options[firstSel.selectedIndex];
+          let sites=[];
+          if(firstOpt.dataset.sites){ try{ sites=JSON.parse(firstOpt.dataset.sites); }catch(e){sites=[];} }
+          populateClientSelect(sites);
+        }
+        tabs.forEach(tab=>{
+          tab.addEventListener('click', function(){
+            tabs.forEach(t=>{ t.classList.remove('active'); t.style.background='transparent'; t.style.color='var(--text)'; });
+            this.classList.add('active'); this.style.background='var(--primary)'; this.style.color='#000';
+            currentCategory=this.dataset.category;
+            renderFilters();
+          });
+        });
+        renderFilters();
+      })();
 
-      initPortfolioPreview({
-        industryId: 'industrySelectMobile',
-        clientId: 'clientSelectMobile',
-        frameId: 'previewFrameMobile',
-        urlBarId: 'demoUrlBarMobile',
-        openBtnId: 'openNewMobile'
-      });
+      // Mobile
+      (function(){
+        const wrapper = document.querySelector('#portfolio .px-4 .controls-wrapper');
+        if(!wrapper) return;
+        // rebuild similar
+        const tabs = document.createElement('div');
+        tabs.style.display='flex'; tabs.style.flexWrap='wrap'; tabs.style.gap='8px'; tabs.style.marginBottom='8px';
+        const cats=[{k:'shopify',l:'Shopify Store'},{k:'ecommerce',l:'E-Commerce'},{k:'b2b',l:'B2B Wholesale'},{k:'ai',l:'AI Automation'},{k:'website',l:'Website Build'}];
+        let currentCategory='shopify';
+        cats.forEach((c,ci)=>{
+          const b=document.createElement('button');
+          b.className='category-tab'; b.dataset.category=c.k; b.textContent=c.l;
+          b.style.padding='6px 12px'; b.style.borderRadius='999px'; b.style.border='1px solid var(--border)'; b.style.background=ci===0?'var(--primary)':'transparent'; b.style.color=ci===0?'#000':'var(--text)'; b.style.fontWeight='700'; b.style.cursor='pointer';
+          tabs.appendChild(b);
+        });
+        wrapper.insertBefore(tabs, wrapper.firstChild);
+        const filtersContainer = document.createElement('div');
+        wrapper.insertBefore(filtersContainer, wrapper.querySelector('.demo-bar'));
+        const dynamicSelects=[];
+        function clearFilters(){ filtersContainer.innerHTML=''; dynamicSelects.length=0; }
+        function populateClientSelect(sites){
+          const clientSelect = document.getElementById('clientSelectMobile');
+          const frame = document.getElementById('previewFrameMobile');
+          const urlBar = document.getElementById('demoUrlBarMobile');
+          if(!clientSelect) return;
+          clientSelect.innerHTML='';
+          if(!sites||sites.length===0){ const o=document.createElement('option'); o.value=''; o.textContent='No sites'; clientSelect.appendChild(o); if(frame){frame.src='about:blank';} if(urlBar){urlBar.textContent='https://cornerstones.dev/';} return; }
+          sites.forEach(s=>{ const o=document.createElement('option'); o.value=s.url; o.textContent=s.name; clientSelect.appendChild(o); });
+          clientSelect.value=sites[0].url;
+          if(frame){frame.src=sites[0].url;} if(urlBar){urlBar.textContent=sites[0].url;}
+        }
+        const clientSelectM = document.getElementById('clientSelectMobile');
+        const frameM = document.getElementById('previewFrameMobile');
+        const urlBarM = document.getElementById('demoUrlBarMobile');
+        const openM = document.getElementById('openNewMobile');
+        if(clientSelectM){ clientSelectM.addEventListener('change', function(){ const url=this.value; if(url&&frameM){frameM.src=url; if(urlBarM)urlBarM.textContent=url;} }); }
+        if(openM){ openM.addEventListener('click', function(){ const url=clientSelectM?clientSelectM.value:''; if(url) window.open(url,'_blank','noopener,noreferrer'); }); }
+        function renderFilters(){
+          clearFilters();
+          const cat = categoryData[currentCategory];
+          if(!cat||!cat.filters){ populateClientSelect([]); return; }
+          cat.filters.forEach((filter,fIdx)=>{
+            const bar=document.createElement('div'); bar.className='demo-bar';
+            const label=document.createElement('label'); label.textContent=filter.label;
+            const select=document.createElement('select'); select.dataset.filterIndex=fIdx;
+            if(filter.options){
+              filter.options.forEach((opt,oIdx)=>{
+                const oel=document.createElement('option'); oel.value=opt.value||oIdx; oel.textContent=opt.label;
+                if(opt.portfolioKey) oel.dataset.portfolioKey=opt.portfolioKey;
+                if(opt.sites) oel.dataset.sites=JSON.stringify(opt.sites);
+                select.appendChild(oel);
+              });
+            }
+            bar.appendChild(label); bar.appendChild(select); filtersContainer.appendChild(bar); dynamicSelects.push(select);
+          });
+          dynamicSelects.forEach(sel=>{ sel.onchange=handleFilterChange; });
+          handleFilterChange();
+        }
+        function handleFilterChange(){
+          const cat = categoryData[currentCategory];
+          if(!cat||!cat.filters){ populateClientSelect([]); return; }
+          if(currentCategory==='website'){
+            const industrySel=dynamicSelects[0];
+            if(!industrySel){ populateClientSelect([]); return; }
+            const opt=industrySel.options[industrySel.selectedIndex];
+            const pKey=opt.dataset.portfolioKey;
+            if(!pKey||!portfolioData[pKey]){
+              populateClientSelect([]); return;
+            }
+            const sites=portfolioData[pKey];
+            populateClientSelect(sites);
+            return;
+          }
+          const firstSel=dynamicSelects[0];
+          if(!firstSel){ populateClientSelect([]); return; }
+          const firstOpt=firstSel.options[firstSel.selectedIndex];
+          let sites=[];
+          if(firstOpt.dataset.sites){ try{ sites=JSON.parse(firstOpt.dataset.sites); }catch(e){sites=[];} }
+          populateClientSelect(sites);
+        }
+        tabs.querySelectorAll('.category-tab').forEach((tab,idx)=>{
+          tab.addEventListener('click', function(){
+            tabs.querySelectorAll('.category-tab').forEach(t=>{ t.style.background='transparent'; t.style.color='var(--text)'; });
+            this.style.background='var(--primary)'; this.style.color='#000';
+            currentCategory=this.dataset.category;
+            renderFilters();
+          });
+        });
+        renderFilters();
+      })();
     })();
   </script>
   <script>
