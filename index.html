@@ -594,6 +594,7 @@
   <div class="hidden md:block">
     <div id="smooth-container" data-scroll-container>
     <div class="trail"></div>
+    <div class="cursor-glow"></div>
     <div class="floating one"></div>
     <div class="floating two"></div>
     <div class="stripe"></div>
@@ -682,7 +683,7 @@
           <h1 class="hero-headline">
             <span class="rotating-text" id="rotating-text">DIGITAL ARCHITECTURE THAT CONVERTS.</span>
           </h1>
-          <p class="lede">We engineer headless web infrastructure, AI automation pipelines, and conversion-focused digital experiences for enterprises that demand performance.</p>
+          <p class="lede">We give growth-focused businesses the technical edge they need — high-performance websites, intelligent automation, and digital systems built to outperform your competition and scale with your ambition.</p>
           <div class="actions hero-actions">
             <a class="btn" href="pages/work.html">Explore our work</a>
             <a class="btn secondary" href="pages/pricing.html">View pricing</a>
@@ -729,10 +730,11 @@
               <p class="svc-cat-sub">The primary focus: Bringing more money through the door on autopilot.</p>
             </div>
             <div class="services-grid">
-              <div class="pricing-card reveal">
+              <div class="pricing-card reveal stagger-enter card-cms accent-cut-tl">
+                <div class="card-scan-line"></div>
                 <div class="pricing-top">
                   <div class="pricing-name">Revenue-Focused Websites</div>
-                  <div class="pricing-cost" data-price="professional">$299</div>
+                  <div class="pricing-cost" data-price="professional"><span class="price-highlight">$299</span></div>
                   <div class="pricing-period">one-time build</div>
                   <ul class="pricing-features">
                     <li>Edit text, images, and blogs instantly without paying ongoing developer fees.</li>
@@ -747,10 +749,15 @@
                   <a href="pages/pricing.html" class="pricing-btn">Get started →</a>
                 </div>
               </div>
-              <div class="pricing-card reveal">
+              <div class="pricing-card reveal stagger-enter card-leads accent-dot">
+                <div class="lead-dots">
+                  <span class="lead-dot"></span>
+                  <span class="lead-dot"></span>
+                  <span class="lead-dot"></span>
+                </div>
                 <div class="pricing-top">
                   <div class="pricing-name">Automated Lead Engines</div>
-                  <div class="pricing-cost" data-price="aiLeads">$999</div>
+                  <div class="pricing-cost" data-price="aiLeads"><span class="price-highlight-alt">$999</span></div>
                   <div class="pricing-period">one-time build</div>
                   <ul class="pricing-features">
                     <li>Strike while the iron is hot with automated 60-second text replies to inquiries.</li>
@@ -778,10 +785,14 @@
               <p class="svc-cat-sub">The primary focus: Delivering a modern experience that keeps clients loyal.</p>
             </div>
             <div class="services-grid">
-              <div class="pricing-card reveal">
+              <div class="pricing-card reveal stagger-enter card-portals accent-cut-tr">
+                <div class="portal-pills">
+                  <span class="portal-pill">Invoice Paid</span>
+                  <span class="portal-pill">Files Uploaded</span>
+                </div>
                 <div class="pricing-top">
                   <div class="pricing-name">Client Portals</div>
-                  <div class="pricing-cost" data-price-from="overhaul">From $399</div>
+                  <div class="pricing-cost" data-price-from="overhaul"><span class="price-highlight">From $399</span></div>
                   <div class="pricing-period">scoped per project</div>
                   <ul class="pricing-features">
                     <li>Eliminate endless &ldquo;Can you send me an update?&rdquo; emails completely.</li>
@@ -796,10 +807,13 @@
                   <a href="pages/pricing.html" class="pricing-btn">Get started →</a>
                 </div>
               </div>
-              <div class="pricing-card reveal">
+              <div class="pricing-card reveal stagger-enter card-voice accent-tape">
+                <div class="waveform">
+                  <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                </div>
                 <div class="pricing-top">
                   <div class="pricing-name">24/7 AI Receptionist</div>
-                  <div class="pricing-cost" data-price="aiVoice">$899</div>
+                  <div class="pricing-cost" data-price="aiVoice"><span class="price-highlight-alt">$899</span></div>
                   <div class="pricing-period">one-time build</div>
                   <ul class="pricing-features">
                     <li>Answer every incoming customer call instantly without hiring more office staff.</li>
@@ -827,10 +841,19 @@
               <p class="svc-cat-sub">The primary focus: Eliminating manual bottlenecks to free up your staff.</p>
             </div>
             <div class="services-grid">
-              <div class="pricing-card reveal">
+              <div class="pricing-card reveal stagger-enter card-automate accent-sticker">
+                <svg class="circuit-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                  <line class="circuit-line" x1="30" y1="50" x2="150" y2="50" stroke="var(--primary)" stroke-width="1" fill="none"/>
+                  <line class="circuit-line" x1="150" y1="50" x2="150" y2="150" stroke="var(--primary)" stroke-width="1" fill="none"/>
+                  <line class="circuit-line" x1="150" y1="150" x2="350" y2="150" stroke="var(--primary)" stroke-width="1" fill="none"/>
+                  <line class="circuit-line" x1="350" y1="150" x2="350" y2="250" stroke="var(--primary)" stroke-width="1" fill="none"/>
+                  <circle class="circuit-node" cx="30" cy="50" r="3"/>
+                  <circle class="circuit-node" cx="150" cy="150" r="3"/>
+                  <circle class="circuit-node" cx="350" cy="250" r="3"/>
+                </svg>
                 <div class="pricing-top">
                   <div class="pricing-name">Business Automation</div>
-                  <div class="pricing-cost" data-price="crm">$290</div>
+                  <div class="pricing-cost" data-price="crm"><span class="price-highlight">$290</span></div>
                   <div class="pricing-period">one-time build</div>
                   <ul class="pricing-features">
                     <li>Eliminate repetitive admin work using smart, automated internal software.</li>
@@ -845,10 +868,17 @@
                   <a href="pages/pricing.html" class="pricing-btn">Get started →</a>
                 </div>
               </div>
-              <div class="pricing-card reveal">
+              <div class="pricing-card reveal stagger-enter card-b2b accent-bottom-bar">
+                <div class="data-stream">
+                  <span class="data-col">10<br>01<br>11<br>00<br>10<br>01<br>11</span>
+                  <span class="data-col">01<br>10<br>00<br>11<br>01<br>10<br>00</span>
+                  <span class="data-col">11<br>00<br>10<br>01<br>11<br>00<br>10</span>
+                  <span class="data-col">00<br>11<br>01<br>10<br>00<br>11<br>01</span>
+                  <span class="data-col">10<br>01<br>11<br>00<br>10<br>01<br>11</span>
+                </div>
                 <div class="pricing-top">
                   <div class="pricing-name">Wholesale &amp; B2B E-Com</div>
-                  <div class="pricing-cost" data-price="aiChatbot">$499</div>
+                  <div class="pricing-cost" data-price="aiChatbot"><span class="price-highlight-alt">$499</span></div>
                   <div class="pricing-period">one-time build</div>
                   <ul class="pricing-features">
                     <li>Throw away slow, confusing PDF ordering forms and manual order entry for good.</li>

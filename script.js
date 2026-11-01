@@ -167,6 +167,91 @@ window.addEventListener('load', () => {
   });
 })();
 
+/* ══ AMBIENT CURSOR GLOW ══ */
+(function() {
+  var glow = document.querySelector('.cursor-glow');
+  if (!glow || prefersReduced || window.innerWidth < 768) { if (glow) glow.style.display = 'none'; return; }
+  var glowRaf = null;
+  var glowPos = { x: 50, y: 50 };
+  document.addEventListener('pointermove', function(e) {
+    glowPos.x = (e.clientX / window.innerWidth) * 100;
+    glowPos.y = (e.clientY / window.innerHeight) * 100;
+    if (!glowRaf) {
+      glowRaf = requestAnimationFrame(function() {
+        glow.style.setProperty('--glow-x', glowPos.x + '%');
+        glow.style.setProperty('--glow-y', glowPos.y + '%');
+        glowRaf = null;
+      });
+    }
+  });
+})();
+
+/* ══ STAGGERED SCROLL ENTRANCE ══ */
+(function() {
+  if (prefersReduced) {
+    document.querySelectorAll('.stagger-enter').forEach(function(el) { el.classList.add('visible'); });
+    return;
+  }
+  var staggerObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        staggerObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.stagger-enter').forEach(function(el) { staggerObs.observe(el); });
+})();
+
+/* ══ CARD-SPECIFIC INTERACTIONS ══ */
+(function() {
+  if (prefersReduced) return;
+
+  // Card Portals: tilt on mouse position
+  var portalCard = document.querySelector('.card-portals');
+  if (portalCard) {
+    portalCard.addEventListener('mousemove', function(e) {
+      var rect = portalCard.getBoundingClientRect();
+      var x = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
+      var y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      portalCard.style.transform = 'translateY(-4px) perspective(800px) rotateY(' + x + 'deg) rotateX(' + (-y) + 'deg)';
+    });
+    portalCard.addEventListener('mouseleave', function() {
+      portalCard.style.transform = '';
+    });
+  }
+
+  // Card Voice: waveform bars react to hover intensity
+  var voiceCard = document.querySelector('.card-voice');
+  if (voiceCard) {
+    voiceCard.addEventListener('mouseenter', function() {
+      var bars = voiceCard.querySelectorAll('.wave-bar');
+      bars.forEach(function(bar) {
+        bar.style.animationDuration = (0.8 + Math.random() * 0.8) + 's';
+      });
+    });
+    voiceCard.addEventListener('mouseleave', function() {
+      var bars = voiceCard.querySelectorAll('.wave-bar');
+      bars.forEach(function(bar) { bar.style.animationDuration = ''; });
+    });
+  }
+
+  // Card B2B: randomize data stream characters on hover
+  var b2bCard = document.querySelector('.card-b2b');
+  if (b2bCard) {
+    b2bCard.addEventListener('mouseenter', function() {
+      var cols = b2bCard.querySelectorAll('.data-col');
+      cols.forEach(function(col) {
+        var lines = [];
+        for (var i = 0; i < 7; i++) {
+          lines.push(Math.random() > 0.5 ? '10' : '01');
+        }
+        col.innerHTML = lines.join('<br>');
+      });
+    });
+  }
+})();
+
 /* ══ ROTATING TEXT CYCLE ══ */
 (function() {
   var el = document.getElementById('rotating-text');

@@ -2149,3 +2149,628 @@ nav .nav-right {
 
 /* Ensure all sections have proper scroll margins */
 .anchor-pad { scroll-margin-top: 80px; }
+
+/* ══════════════════════════════════════════════════════════════
+   VISUAL UPGRADE: Global Background Overlays
+   ══════════════════════════════════════════════════════════════ */
+
+/* Subtle Technical Blueprint Grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(180, 208, 58, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 208, 58, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.light::before {
+  background-image:
+    linear-gradient(to right, rgba(58, 84, 208, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 84, 208, 0.04) 1px, transparent 1px);
+}
+
+/* Noise / Grain Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Interactive Ambient Cursor Glow */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    600px at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(180, 208, 58, 0.04),
+    transparent 80%
+  );
+  z-index: 0;
+  transition: background 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+body.light .cursor-glow {
+  background: radial-gradient(
+    600px at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(58, 84, 208, 0.05),
+    transparent 80%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   VISUAL UPGRADE: Unique Card Backgrounds & Micro-Animations
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Tile 1: Revenue-Focused Websites (CMS) ──
+   Scanning Code Grid background */
+.card-cms {
+  position: relative;
+  overflow: hidden;
+}
+.card-cms::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(180,208,58,0.03) 18px, rgba(180,208,58,0.03) 19px),
+    repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(180,208,58,0.03) 18px, rgba(180,208,58,0.03) 19px);
+  background-size: 20px 20px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card-cms:hover::before {
+  opacity: 1;
+}
+
+/* Scanning line animation */
+.card-cms .card-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0;
+  transform: translateY(0);
+  z-index: 1;
+  pointer-events: none;
+}
+.card-cms:hover .card-scan-line {
+  opacity: 0.6;
+  animation: scanDown 2.5s ease-in-out infinite;
+}
+
+@keyframes scanDown {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+/* CMS badge lime border shine on hover */
+.card-cms:hover .card-badge {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(180,208,58,0); }
+  50% { box-shadow: 0 0 0 4px rgba(180,208,58,0.15); }
+}
+
+/* ── Tile 2: Automated Lead Engines (Leads) ──
+   Radar Sweep effect */
+.card-leads {
+  position: relative;
+  overflow: hidden;
+}
+.card-leads::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(180,208,58,0.03) 30deg,
+    transparent 60deg
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card-leads:hover::before {
+  opacity: 1;
+  animation: radarSweep 4s linear infinite;
+}
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Lead timeline dots */
+.card-leads .lead-dots {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+.card-leads:hover .lead-dots {
+  opacity: 1;
+}
+.lead-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.3;
+}
+.lead-dot:nth-child(1) { animation: leadDotPulse 1.5s ease-in-out 0s infinite; }
+.lead-dot:nth-child(2) { animation: leadDotPulse 1.5s ease-in-out 0.3s infinite; }
+.lead-dot:nth-child(3) { animation: leadDotPulse 1.5s ease-in-out 0.6s infinite; }
+
+@keyframes leadDotPulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* Brutalist lime corner accent on hover */
+.card-leads:hover {
+  box-shadow: 8px 8px 0 0 rgba(180,208,58,0.12), var(--shadow);
+}
+
+/* ── Tile 3: Client Portals ──
+   Architectural Isometric Grid */
+.card-portals {
+  position: relative;
+  overflow: hidden;
+}
+.card-portals::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(30deg, rgba(58,84,208,0.02) 12%, transparent 12.5%, transparent 87%, rgba(58,84,208,0.02) 87.5%),
+    linear-gradient(150deg, rgba(58,84,208,0.02) 12%, transparent 12.5%, transparent 87%, rgba(58,84,208,0.02) 87.5%),
+    linear-gradient(30deg, rgba(58,84,208,0.02) 12%, transparent 12.5%, transparent 87%, rgba(58,84,208,0.02) 87.5%),
+    linear-gradient(150deg, rgba(58,84,208,0.02) 12%, transparent 12.5%, transparent 87%, rgba(58,84,208,0.02) 87.5%);
+  background-size: 80px 140px;
+  background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card-portals:hover::before {
+  opacity: 1;
+}
+
+/* Floating status pills */
+.card-portals .portal-pills {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+  z-index: 1;
+}
+.card-portals:hover .portal-pills {
+  opacity: 1;
+  transform: translateX(0);
+}
+.portal-pill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  animation: pillFloat 3s ease-in-out infinite;
+}
+.portal-pill:nth-child(1) {
+  background: rgba(58,208,120,0.15);
+  color: #3acf78;
+  border: 1px solid rgba(58,208,120,0.25);
+  animation-delay: 0s;
+}
+.portal-pill:nth-child(2) {
+  background: rgba(180,208,58,0.15);
+  color: var(--primary);
+  border: 1px solid rgba(180,208,58,0.25);
+  animation-delay: 0.5s;
+}
+
+@keyframes pillFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Subtle tilt on hover */
+.card-portals:hover {
+  transform: translateY(-4px) perspective(800px) rotateY(-1deg);
+}
+
+/* ── Tile 4: 24/7 AI Receptionist (AI Voice) ──
+   Soundwave equalizer bars */
+.card-voice {
+  position: relative;
+  overflow: hidden;
+}
+.card-voice .waveform {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 20px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card-voice:hover .waveform {
+  opacity: 0.5;
+}
+.wave-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+  animation: audioWave 1.2s ease-in-out infinite;
+}
+.wave-bar:nth-child(1)  { height: 8px;  animation-delay: 0s; }
+.wave-bar:nth-child(2)  { height: 16px; animation-delay: 0.15s; }
+.wave-bar:nth-child(3)  { height: 10px; animation-delay: 0.3s; }
+.wave-bar:nth-child(4)  { height: 22px; animation-delay: 0.45s; }
+.wave-bar:nth-child(5)  { height: 14px; animation-delay: 0.6s; }
+.wave-bar:nth-child(6)  { height: 20px; animation-delay: 0.75s; }
+.wave-bar:nth-child(7)  { height: 8px;  animation-delay: 0.9s; }
+.wave-bar:nth-child(8)  { height: 18px; animation-delay: 0.1s; }
+.wave-bar:nth-child(9)  { height: 12px; animation-delay: 0.35s; }
+.wave-bar:nth-child(10) { height: 24px; animation-delay: 0.5s; }
+.wave-bar:nth-child(11) { height: 10px; animation-delay: 0.65s; }
+.wave-bar:nth-child(12) { height: 16px; animation-delay: 0.8s; }
+
+@keyframes audioWave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+/* Lime halo on hover */
+.card-voice:hover {
+  box-shadow: 0 0 30px rgba(180,208,58,0.08), var(--shadow);
+}
+
+/* ── Tile 5: Business Automation (Automate) ──
+   Circuit/flowchart node background */
+.card-automate {
+  position: relative;
+  overflow: hidden;
+}
+.card-automate .circuit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card-automate:hover .circuit-svg {
+  opacity: 0.6;
+}
+.circuit-line {
+  stroke-dasharray: 5, 5;
+  animation: dashFlow 1s linear infinite;
+}
+.circuit-node {
+  fill: var(--primary);
+  opacity: 0;
+  animation: nodePulse 2s ease-in-out infinite;
+}
+.circuit-node:nth-child(2) { animation-delay: 0.4s; }
+.circuit-node:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -20; }
+}
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.1; r: 3; }
+  50% { opacity: 0.5; r: 5; }
+}
+
+/* Hard brutalist offset pop on hover */
+.card-automate:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 0 #000, 12px 12px 0 0 rgba(180,208,58,0.15);
+}
+
+/* ── Tile 6: Wholesale B2B E-Com (B2B) ──
+   Matrix-style data stream / tier badges */
+.card-b2b {
+  position: relative;
+  overflow: hidden;
+}
+.card-b2b .data-stream {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card-b2b:hover .data-stream {
+  opacity: 0.35;
+}
+.data-col {
+  position: absolute;
+  top: -20px;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: var(--primary);
+  line-height: 1.4;
+  animation: matrixFall linear infinite;
+  opacity: 0.6;
+  white-space: pre;
+}
+.data-col:nth-child(1) { left: 10%; animation-duration: 6s; animation-delay: 0s; }
+.data-col:nth-child(2) { left: 25%; animation-duration: 8s; animation-delay: 1s; }
+.data-col:nth-child(3) { left: 45%; animation-duration: 7s; animation-delay: 2s; }
+.data-col:nth-child(4) { left: 65%; animation-duration: 9s; animation-delay: 0.5s; }
+.data-col:nth-child(5) { left: 85%; animation-duration: 6.5s; animation-delay: 1.5s; }
+
+@keyframes matrixFall {
+  0% { transform: translateY(-100%); opacity: 0.6; }
+  80% { opacity: 0.4; }
+  100% { transform: translateY(calc(100vh)); opacity: 0; }
+}
+
+/* Dual-tone striped border on hover */
+.card-b2b:hover {
+  border-image: repeating-linear-gradient(
+    45deg,
+    var(--primary) 0px,
+    var(--primary) 4px,
+    transparent 4px,
+    transparent 8px
+  ) 4;
+  border-width: 2px;
+  border-style: solid;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   VISUAL UPGRADE: Staggered Scroll Entrance Animations
+   ══════════════════════════════════════════════════════════════ */
+
+.stagger-enter {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stagger-enter.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for cards within a grid */
+.stagger-enter:nth-child(1) { transition-delay: 0ms; }
+.stagger-enter:nth-child(2) { transition-delay: 100ms; }
+.stagger-enter:nth-child(3) { transition-delay: 200ms; }
+.stagger-enter:nth-child(4) { transition-delay: 300ms; }
+.stagger-enter:nth-child(5) { transition-delay: 100ms; }
+.stagger-enter:nth-child(6) { transition-delay: 200ms; }
+
+/* ══════════════════════════════════════════════════════════════
+   VISUAL UPGRADE: Asymmetric Card Accent Variations
+   ══════════════════════════════════════════════════════════════ */
+
+/* Cut corner — top-left clip */
+.accent-cut-tl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+/* Cut corner — top-right clip */
+.accent-cut-tr::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+/* Tape-style tag in top-right */
+.accent-tape {
+  position: relative;
+}
+.accent-tape::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: -8px;
+  width: 48px;
+  height: 20px;
+  background: var(--primary);
+  transform: rotate(3deg);
+  z-index: 2;
+  opacity: 0.6;
+  border-radius: 2px;
+}
+
+/* Offset sticker badge */
+.accent-sticker {
+  position: relative;
+}
+.accent-sticker::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 40px;
+  height: 16px;
+  background: rgba(58,84,208,0.3);
+  border: 1px solid rgba(58,84,208,0.5);
+  border-radius: 3px;
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+
+/* Bold bottom accent bar */
+.accent-bottom-bar {
+  position: relative;
+}
+.accent-bottom-bar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.accent-bottom-bar:hover::after {
+  opacity: 0.8;
+}
+
+/* Corner dot accent */
+.accent-dot {
+  position: relative;
+}
+.accent-dot::after {
+  content: "";
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.25;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 2;
+}
+.accent-dot:hover::after {
+  opacity: 0.6;
+  transform: scale(1.3);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Non-uniform price highlight wrappers
+   ══════════════════════════════════════════════════════════════ */
+.price-highlight {
+  position: relative;
+  display: inline-block;
+  padding: 2px 10px;
+}
+.price-highlight::before {
+  content: "";
+  position: absolute;
+  inset: -2px -4px;
+  background: rgba(180,208,58,0.08);
+  border: 1px solid rgba(180,208,58,0.15);
+  border-radius: 4px;
+  z-index: -1;
+  transform: rotate(-0.5deg);
+}
+.price-highlight-alt::before {
+  border-radius: 8px 2px 8px 2px;
+  transform: rotate(0.5deg);
+  background: rgba(58,84,208,0.08);
+  border-color: rgba(58,84,208,0.15);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Reduced Motion & Light Mode Compatibility
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .card-cms::before,
+  .card-cms .card-scan-line,
+  .card-leads::before,
+  .card-leads .lead-dots,
+  .card-portals::before,
+  .card-portals .portal-pills,
+  .card-voice .waveform,
+  .card-automate .circuit-svg,
+  .card-b2b .data-stream,
+  .cursor-glow {
+    animation: none !important;
+    opacity: 0 !important;
+    transition: none !important;
+  }
+  .wave-bar,
+  .lead-dot,
+  .circuit-node,
+  .data-col {
+    animation: none !important;
+  }
+  .stagger-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Light mode overrides for card backgrounds */
+body.light .card-cms::before,
+body.light .card-leads::before,
+body.light .card-portals::before {
+  opacity: 0;
+}
+body.light .card-voice .waveform,
+body.light .card-automate .circuit-svg,
+body.light .card-b2b .data-stream {
+  opacity: 0;
+}
+body.light .wave-bar { background: var(--secondary); }
+body.light .circuit-line { stroke: var(--secondary); }
+body.light .circuit-node { fill: var(--secondary); }
+body.light .portal-pill { border-color: rgba(58,84,208,0.2); }
+body.light .accent-cut-tl::before,
+body.light .accent-cut-tr::before,
+body.light .accent-tape::after { background: var(--secondary); }
